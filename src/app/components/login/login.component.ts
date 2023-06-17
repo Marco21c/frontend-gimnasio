@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { Usuario } from 'src/app/models/usuario';
+import { Usuario } from 'src/app/models/usuario/usuario';
 import { LoginService } from 'src/app/services/login/login.service';
 
 @Component({
