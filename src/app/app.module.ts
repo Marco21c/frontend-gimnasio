@@ -11,6 +11,7 @@ import { FormsModule } from '@angular/forms';
 import { LoginComponent } from './components/login/login.component';
 import { HttpClientModule } from '@angular/common/http';
 import { PlanComponent } from './components/plan/plan.component';
+import { ContactoComponent } from './components/contacto/contacto.component';
 
 @NgModule({
   declarations: [
@@ -19,7 +20,8 @@ import { PlanComponent } from './components/plan/plan.component';
     FooterComponent,
     HomeComponent,
     LoginComponent,
-    PlanComponent
+    PlanComponent,
+    ContactoComponent
   ],
   imports: [
     BrowserModule,
