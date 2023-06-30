@@ -33,7 +33,7 @@
                         Usuario debe tener al menos 6 caracteres.
                     </div>
                 </div>
-                <button [disabled]="!loginForm.form.valid" type="button" class="btn btn-danger">Iniciar Sesión</button>
+                <button [disabled]="!loginForm.form.valid" type="button" class="btn btn-danger" (click)="login()">Iniciar Sesión</button>
             </form>
         </div>
         <div class="col-7 d-none d-md-block">

@@ -9,7 +9,7 @@ import { Observable } from 'rxjs';
 export class LoginService {
   hostBase: string;
   constructor(private _http: HttpClient) {
-    this.hostBase = "http://localhost:3000/api/usuario/";
+    this.hostBase = "http://localhost:3000/api/user/";
   }
   public login(username: string, password: string): Observable<any> {
     const httpOption = {
@@ -21,12 +21,14 @@ export class LoginService {
     console.log(body);
     return this._http.post(this.hostBase + 'login', body, httpOption);
   }
+
   public logout() {
     //borro el vble almacenado mediante el storage
     sessionStorage.removeItem("user");
     sessionStorage.removeItem("perfil");
-    sessionStorage.removeItem("userid");
+    sessionStorage.removeItem("id");
   }
+
   public userLoggedIn() {
     var resultado = false;
     var usuario = sessionStorage.getItem("user");
@@ -35,10 +37,18 @@ export class LoginService {
     }
     return resultado;
   }
+
   public userLogged() {
     var usuario = sessionStorage.getItem("user");
     return usuario;
   }
+  
+  public userRolLogged() {
+    var rol = sessionStorage.getItem("perfil");
+    return rol;
+  }
+  
+
   public idLogged() {
     var id = sessionStorage.getItem("userid");
     return id;
