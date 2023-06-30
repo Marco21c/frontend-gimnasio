@@ -13,6 +13,8 @@ import { HttpClientModule } from '@angular/common/http';
 import { PlanComponent } from './components/plan/plan.component';
 import { ContactoComponent } from './components/contacto/contacto.component';
 import { InstalacionesComponent } from './components/instalaciones/instalaciones.component';
+import { PerfilComponent } from './components/perfil/perfil.component';
+import { RutinasComponent } from './components/rutinas/rutinas.component';
 
 @NgModule({
   declarations: [
@@ -23,7 +25,9 @@ import { InstalacionesComponent } from './components/instalaciones/instalaciones
     LoginComponent,
     PlanComponent,
     ContactoComponent,
-    InstalacionesComponent
+    InstalacionesComponent,
+    PerfilComponent,
+    RutinasComponent
   ],
   imports: [
     BrowserModule,

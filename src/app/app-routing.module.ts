@@ -5,6 +5,7 @@ import { LoginComponent } from './components/login/login.component';
 import { PlanComponent } from './components/plan/plan.component';
 import { ContactoComponent } from './components/contacto/contacto.component';
 import { InstalacionesComponent } from './components/instalaciones/instalaciones.component';
+import { PerfilComponent } from './components/perfil/perfil.component';
 
 const routes: Routes = [
   {path: 'home', component: HomeComponent},
@@ -12,6 +13,7 @@ const routes: Routes = [
   {path: 'instalaciones', component: InstalacionesComponent},
   {path: 'login', component: LoginComponent}, 
   {path: 'plan', component: PlanComponent}, 
+  {path: 'perfil', component: PerfilComponent}, 
   {path: '**', component: HomeComponent}
 ];
 
