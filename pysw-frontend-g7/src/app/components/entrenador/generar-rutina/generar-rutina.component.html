@@ -37,7 +37,7 @@
                   </div>
                   <div class="mb-3">
                      <label for="ejercicios" class="col-4">Ejercicios: </label>
-                     <select [(ngModel)]="rutina.ejercicios" name="ejercicios" id="ejercicios" class="col-8">
+                     <select (ngModelChange)="obtenerEjercicio()" [(ngModel)]="rutina.ejercicios" name="ejercicios" id="ejercicios" class="col-8">
                         <option value=""></option>
                      </select>
                   </div>
@@ -48,17 +48,19 @@
                         <option *ngFor="let ent of entrenadoresList" value="{{ent._id}}">{{ent.nombres}}, {{ent.apellidos}}</option>
                      </select>
                   </div>
-                  <div class="mb-3 check-container">
-                     <label class="col-4" for="asistencia">Asistencia: </label>
-                     <input [(ngModel)]="rutina.asistencia" type="checkbox" class="form-check-input col-8" id="asistencia">
+                  <div class="mb-4 check-container" id="check">
+                     <label class="" for="asistencia">Asistencia: </label>
+                     <input [(ngModel)]="rutina.asistencia" type="checkbox" class="form-check-input"  id="asistencia">
                   </div>
                   <button type="submit" class="btn btn-outline-light">Crear Rutina</button>
                </form>
             </form>
          </div>
 
-         <div class="ejercicio-container">
-
+         <div class="ejercicio-container col-6">
+            <div class="ejercicio">
+               <p>lista de ejercicios para hacer</p>
+            </div>
          </div>
       </div>
    </div>
