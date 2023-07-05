@@ -15,7 +15,7 @@ const routes: Routes = [
   {path: 'login', component: LoginComponent}, 
   {path: 'plan', component: PlanComponent}, 
   {path: 'perfil', component: PerfilComponent},
-  {path: 'generar-usuarios', component: GenerarRutinaComponent},
+  {path: 'generar-rutinas', component: GenerarRutinaComponent},
   {path: '**', component: HomeComponent}
 ];
 

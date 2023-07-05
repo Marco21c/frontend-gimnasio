@@ -1,4 +1,7 @@
 import { Component, OnInit } from '@angular/core';
+import { Entrenador } from 'src/app/models/entrenador/entrenador/entrenador';
+import { Rutina } from 'src/app/models/entrenador/rutina/rutina';
+import { RutinaService } from 'src/app/services/entrenador/rutina.service';
 
 @Component({
   selector: 'app-generar-rutina',
@@ -7,9 +10,34 @@ import { Component, OnInit } from '@angular/core';
 })
 export class GenerarRutinaComponent implements OnInit {
 
-  constructor() { }
+  rutina: Rutina;
+  
+  entrenadoresList: Array<Entrenador>;
+
+  constructor(private rutinaService: RutinaService) {
+    this.rutina = new Rutina();
+    this.entrenadoresList = new Array<Entrenador>();
+    this.obtenerEntrenadores()
+  }
 
   ngOnInit(): void {
+   
+  }
+
+  obtenerEntrenadores() {
+    this.rutinaService.getEntrenadores().subscribe(
+      res => {
+        console.log(res);
+        this.entrenadoresList = res;
+      },
+      err => {
+        console.log(err);
+      }
+    )
+  }
+
+  obtenerEjercicio() {
+    
   }
 
 }
