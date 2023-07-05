@@ -16,6 +16,7 @@ import { InstalacionesComponent } from './components/instalaciones/instalaciones
 import { PerfilComponent } from './components/perfil/perfil.component';
 import { RutinasComponent } from './components/rutinas/rutinas.component';
 import { GenerarRutinaComponent } from './components/entrenador/generar-rutina/generar-rutina.component';
+import { PerfilEntrenadorComponent } from './components/entrenador/perfil-entrenador/perfil-entrenador.component';
 
 @NgModule({
   declarations: [
@@ -29,7 +30,8 @@ import { GenerarRutinaComponent } from './components/entrenador/generar-rutina/g
     InstalacionesComponent,
     PerfilComponent,
     RutinasComponent,
-    GenerarRutinaComponent
+    GenerarRutinaComponent,
+    PerfilEntrenadorComponent
   ],
   imports: [
     BrowserModule,

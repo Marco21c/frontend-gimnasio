@@ -7,6 +7,7 @@ import { ContactoComponent } from './components/contacto/contacto.component';
 import { InstalacionesComponent } from './components/instalaciones/instalaciones.component';
 import { PerfilComponent } from './components/perfil/perfil.component';
 import { GenerarRutinaComponent } from './components/entrenador/generar-rutina/generar-rutina.component';
+import { PerfilEntrenadorComponent } from './components/entrenador/perfil-entrenador/perfil-entrenador.component';
 
 const routes: Routes = [
   {path: 'home', component: HomeComponent},
@@ -16,6 +17,7 @@ const routes: Routes = [
   {path: 'plan', component: PlanComponent}, 
   {path: 'perfil', component: PerfilComponent},
   {path: 'generar-rutinas', component: GenerarRutinaComponent},
+  {path: 'perfil-entrenador', component: PerfilEntrenadorComponent},
   {path: '**', component: HomeComponent}
 ];
 
