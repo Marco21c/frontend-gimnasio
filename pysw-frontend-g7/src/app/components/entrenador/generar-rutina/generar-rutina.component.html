@@ -1,0 +1,67 @@
+<div class="container-fluid">
+   <div class="container m-auto">
+      <div class="pagina-container row">
+         <div class="form-container col-6">
+            <form class="fomulario">
+               <form class="form">
+                  <div class="mb-4">
+                     <h2 class="form-h2">Crear Rutina</h2>
+                  </div>
+                  <div class="mb-3">
+                     <label for="nombre" class="col-4">Nombre: </label>
+                     <input [(ngModel)]="rutina.nombre" type="text" class="col-8" id="nombre" name="nombre">
+                  </div>
+                  <div class="mb-3">
+                     <label for="descripcion" class="col-4">Descripcion: </label>
+                     <input [(ngModel)]="rutina.descripcion" type="text" class="col-8" id="descripcion" name="descripcion">
+                  </div>
+                  <div class="mb-3">
+                     <label for="nivel" class="col-4">Nivel de Alumno: </label>
+                     <select [(ngModel)]="rutina.nivelDificultad" name="nivel" id="nivel" class="col-8">
+                        <option value="principiante">Principiante</option>
+                        <option value="intermedio">Intermedio</option>
+                        <option value="avanzado">Avanzado</option>
+                     </select>
+                  </div>
+                  <div class="mb-3">
+                     <label for="objetivo" class="col-4">Objetivo: </label>
+                     <input [(ngModel)]="rutina.objetivo" type="text" class="col-8" id="objetivo" name="objetivo">
+                  </div>
+                  <div class="mb-3">
+                     <label for="tipoEntrenamiento" class="col-4">Tipo de entrenamiento: </label>
+                     <input [(ngModel)]="rutina.tipoEntrenamiento" type="text" class="col-8" id="tipoEntrenamiento" name="tipoEntrenamiento">
+                  </div>
+                  <div class="mb-3">
+                     <label for="fechaCreacion" class="col-4">Fecha de creacion: </label>
+                     <input [(ngModel)]="rutina.fechaCreacion" type="date" class="col-8" id="fechaCreacion" name="fechaCreacion">
+                  </div>
+                  <div class="mb-3">
+                     <label for="ejercicios" class="col-4">Ejercicios: </label>
+                     <select (ngModelChange)="obtenerEjercicio()" [(ngModel)]="rutina.ejercicios" name="ejercicios" id="ejercicios" class="col-8">
+                        <option value=""></option>
+                     </select>
+                  </div>
+                  <div class="mb-3">
+                     <label for="entrenador" class="col-4">Entrenador Asignado: </label>
+                     <select name="entrenador" id="entrenador" class="col-8" [(ngModel)]="rutina.entrenador" >
+                        <option value="">Seleccione un Entrenador</option>
+                        <option *ngFor="let ent of entrenadoresList" value="{{ent._id}}">{{ent.nombres}}, {{ent.apellidos}}</option>
+                     </select>
+                  </div>
+                  <div class="mb-4 check-container" id="check">
+                     <label class="" for="asistencia">Asistencia: </label>
+                     <input [(ngModel)]="rutina.asistencia" type="checkbox" class="form-check-input"  id="asistencia">
+                  </div>
+                  <button type="submit" class="btn btn-outline-light">Crear Rutina</button>
+               </form>
+            </form>
+         </div>
+
+         <div class="ejercicio-container col-6">
+            <div class="ejercicio">
+               <p>lista de ejercicios para hacer</p>
+            </div>
+         </div>
+      </div>
+   </div>
+</div>
