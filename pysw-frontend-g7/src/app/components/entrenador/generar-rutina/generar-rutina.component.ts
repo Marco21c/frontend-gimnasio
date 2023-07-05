@@ -11,7 +11,7 @@ import { RutinaService } from 'src/app/services/entrenador/rutina.service';
 export class GenerarRutinaComponent implements OnInit {
 
   rutina: Rutina;
-  
+
   entrenadoresList: Array<Entrenador>;
 
   constructor(private rutinaService: RutinaService) {
@@ -21,14 +21,18 @@ export class GenerarRutinaComponent implements OnInit {
   }
 
   ngOnInit(): void {
-   
+
   }
 
   obtenerEntrenadores() {
     this.rutinaService.getEntrenadores().subscribe(
       res => {
         console.log(res);
-        this.entrenadoresList = res;
+        res.forEach((item: any) => {
+          if (this.entrenadoresList.includes(item) == false) {
+            this.entrenadoresList.push(item);
+          }
+        });
       },
       err => {
         console.log(err);
@@ -37,7 +41,7 @@ export class GenerarRutinaComponent implements OnInit {
   }
 
   obtenerEjercicio() {
-    
+
   }
 
 }
