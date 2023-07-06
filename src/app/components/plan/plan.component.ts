@@ -23,7 +23,7 @@ export class PlanComponent implements OnInit {
       result=>{
         result.forEach((p: any) => {
           this.plan = new Plan();
-          this.plan.id = p.id;
+          this.plan._id = p._id;
           this.plan.nombre = p.nombre;
           this.plan.precio = p.precio;
           this.plan.descripcion = p.descripcion.split(".").filter((i:any) => i != "");

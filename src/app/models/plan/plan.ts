@@ -1,6 +1,8 @@
 export class Plan {
-    id!:string;
+    _id!:string;
     nombre!:string;
     descripcion:Array<string> = new Array<string>();
     precio!:number;
+    diasDisponibles!:number;
+    estado!:string;
 }

@@ -27,12 +27,12 @@ export class LoginComponent implements OnInit {
         (result) => {
           var user = result;
           if (user.status == 1) {
-            console.log(user.username);
-            //guardamos el user en cookies en el cliente
-            sessionStorage.setItem("user", user.user.username);
-            sessionStorage.setItem("id", user.user.id);
-            sessionStorage.setItem("perfil", user.user.rol);
-            console.log(sessionStorage);
+            //guardamos el token localmente
+            sessionStorage.setItem("token", user.token);
+            //guardamos el user
+            sessionStorage.setItem("user", user.username);
+            sessionStorage.setItem("userid", user.userid);
+            sessionStorage.setItem("rol", user.rol);
             //redirigimos a home o a pagina que llamo
             this.router.navigateByUrl(this.returnUrl);
           } else {
