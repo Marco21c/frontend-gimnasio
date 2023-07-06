@@ -19,7 +19,7 @@ export class LoginService {
     }
     let body = JSON.stringify({ username: username, password: password });
     console.log(body);
-    return this._http.post(this.hostBase + 'entrenador/login', body, httpOption);
+    return this._http.post(this.hostBase + 'user/login', body, httpOption);
   }
 
   public logout() {

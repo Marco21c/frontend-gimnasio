@@ -1,6 +1,9 @@
 import { Component, OnInit } from '@angular/core';
+import { Ejercicios } from 'src/app/models/entrenador/ejercicios/ejercicio';
+
 import { Entrenador } from 'src/app/models/entrenador/entrenador/entrenador';
 import { Rutina } from 'src/app/models/entrenador/rutina/rutina';
+import { EjercicioService } from 'src/app/services/entrenador/ejercicio.service';
 import { RutinaService } from 'src/app/services/entrenador/rutina.service';
 
 @Component({
@@ -11,17 +14,20 @@ import { RutinaService } from 'src/app/services/entrenador/rutina.service';
 export class GenerarRutinaComponent implements OnInit {
 
   rutina: Rutina;
+  ejerciciosList: Array<Ejercicios>
 
   entrenadoresList: Array<Entrenador>;
 
-  constructor(private rutinaService: RutinaService) {
+  constructor(private rutinaService: RutinaService, private ejercicioService: EjercicioService) {
     this.rutina = new Rutina();
     this.entrenadoresList = new Array<Entrenador>();
-    this.obtenerEntrenadores()
+    this.ejerciciosList = new Array<Ejercicios>();
+
   }
 
   ngOnInit(): void {
-
+    this.obtenerEntrenadores();
+    this.obtenerEjercicios();
   }
 
   obtenerEntrenadores() {
@@ -40,8 +46,16 @@ export class GenerarRutinaComponent implements OnInit {
     )
   }
 
-  obtenerEjercicio() {
-
+  obtenerEjercicios() {
+    this.ejercicioService.getEjercicios().subscribe(
+      res => {
+        console.log(res)
+        this.ejerciciosList = res;
+      },
+      err => {
+        console.log(err);
+      }
+    )
   }
 
 }

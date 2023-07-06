@@ -37,8 +37,8 @@
                   </div>
                   <div class="mb-3">
                      <label for="ejercicios" class="col-4">Ejercicios: </label>
-                     <select (ngModelChange)="obtenerEjercicio()" [(ngModel)]="rutina.ejercicios" name="ejercicios" id="ejercicios" class="col-8">
-                        <option value=""></option>
+                     <select [(ngModel)]="rutina.ejercicios" name="ejercicios" id="ejercicios" class="col-8">
+                        <option *ngFor="let e of ejerciciosList" value="">{{e.nombre}}</option>
                      </select>
                   </div>
                   <div class="mb-3">
