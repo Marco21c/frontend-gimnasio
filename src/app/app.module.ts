@@ -9,12 +9,15 @@ import { HomeComponent } from './components/home/home.component';
 import { LoginService } from './services/login/login.service';
 import { FormsModule } from '@angular/forms';
 import { LoginComponent } from './components/login/login.component';
-import { HttpClientModule } from '@angular/common/http';
+import { HTTP_INTERCEPTORS, HttpClientModule } from '@angular/common/http';
 import { PlanComponent } from './components/plan/plan.component';
 import { ContactoComponent } from './components/contacto/contacto.component';
 import { InstalacionesComponent } from './components/instalaciones/instalaciones.component';
 import { PerfilComponent } from './components/perfil/perfil.component';
 import { RutinasComponent } from './components/rutinas/rutinas.component';
+import { RegistroAlumnosComponent } from './components/registro-alumnos/registro-alumnos.component';
+import { RegistroAlumnosFormComponent } from './components/registro-alumnos-form/registro-alumnos-form.component';
+import { TokenInterceptorService } from './services/token-interceptor/token-interceptor.service';
 
 @NgModule({
   declarations: [
@@ -27,7 +30,9 @@ import { RutinasComponent } from './components/rutinas/rutinas.component';
     ContactoComponent,
     InstalacionesComponent,
     PerfilComponent,
-    RutinasComponent
+    RutinasComponent,
+    RegistroAlumnosComponent,
+    RegistroAlumnosFormComponent
   ],
   imports: [
     BrowserModule,
@@ -35,7 +40,12 @@ import { RutinasComponent } from './components/rutinas/rutinas.component';
     FormsModule,
     HttpClientModule
   ],
-  providers: [LoginService],
+  providers: [LoginService,
+    {
+      provide: HTTP_INTERCEPTORS,
+      useClass: TokenInterceptorService,
+      multi: true
+     }],
   bootstrap: [AppComponent]
 })
 export class AppModule { }

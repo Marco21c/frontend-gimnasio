@@ -25,8 +25,9 @@ export class LoginService {
   public logout() {
     //borro el vble almacenado mediante el storage
     sessionStorage.removeItem("user");
-    sessionStorage.removeItem("perfil");
-    sessionStorage.removeItem("id");
+    sessionStorage.removeItem("userid");
+    sessionStorage.removeItem("rol");
+    sessionStorage.removeItem("token");
   }
 
   public userLoggedIn() {
@@ -44,13 +45,31 @@ export class LoginService {
   }
   
   public userRolLogged() {
-    var rol = sessionStorage.getItem("perfil");
+    var rol = sessionStorage.getItem("rol");
     return rol;
   }
   
 
-  public idLogged() {
+  public useridLogged() {
     var id = sessionStorage.getItem("userid");
     return id;
   }
+
+  getToken():string{
+    if (sessionStorage.getItem("token")!= null){
+    return sessionStorage.getItem("token")!;
+    }else{
+    return "";
+    }
+    }
+/*
+    public logout() {
+      // reseteo las propiedades del service que indican
+      // que un usuario esta logueado y cual es el usuario logueado
+      this.userLogged = new Usuario();
+      this.userLoggedIn = false;
+      //borro el token almacenado mediante el storage
+      sessionStorage.removeItem("token");
+      } 
+      */
 }

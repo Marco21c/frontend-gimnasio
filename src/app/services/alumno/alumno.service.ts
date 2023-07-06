@@ -1,6 +1,7 @@
 import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
+import { Alumno } from 'src/app/models/alumno/alumno';
 
 @Injectable({
   providedIn: 'root'
@@ -8,19 +9,38 @@ import { Observable } from 'rxjs';
 export class AlumnoService {
 
   urlBase: string;
-  constructor(private _http: HttpClient) { 
-    this.urlBase = "";
+  constructor(private _http: HttpClient) {
+    this.urlBase = "http://localhost:3000/api/alumno";
   }
 
-  
+
   public getAlumnos(): Observable<any> {
 
     const httpOptions = {
       headers: new HttpHeaders({
       })
     };
-    const body = new HttpParams()
 
     return this._http.get(this.urlBase);
+  }
+
+  public getAlumno(id: string): Observable<any> {
+    return this._http.get(this.urlBase + "/" + id);
+  }
+  public crearAlumno(alumno: Alumno): Observable<any> {
+    const headers = new HttpHeaders().set('Content-Type', 'application/json');
+    const body = JSON.stringify(alumno);
+    return this._http.post(this.urlBase, body, { headers: headers });
+  }
+
+  public modificarAlumno(alumno: Alumno): Observable<any> {
+    const headers = new HttpHeaders().set('Content-Type', 'application/json');
+    const body = JSON.stringify(alumno);
+    return this._http.put(this.urlBase + "/" + alumno._id, body, { headers: headers });
+  }
+  
+
+  public eliminarAlumno(id: string): Observable<any> {
+    return this._http.delete("http://localhost:3000/api/admin/alumnos/" + id);
   }
 }
