@@ -1,0 +1,17 @@
+textarea{
+    min-width: 40rem;
+    max-height: 8rem;
+}
+#img{
+    min-width: 40rem;
+}
+.vistaprevia{
+    max-width: 40rem;
+    height: auto;
+}
+button{
+    margin-bottom: 3rem;
+}
+.urlface{
+    margin-bottom: 3rem;
+}

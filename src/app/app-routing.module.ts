@@ -8,6 +8,7 @@ import { InstalacionesComponent } from './components/instalaciones/instalaciones
 import { PerfilComponent } from './components/perfil/perfil.component';
 import { RegistroAlumnosComponent } from './components/registro-alumnos/registro-alumnos.component';
 import { RegistroAlumnosFormComponent } from './components/registro-alumnos-form/registro-alumnos-form.component';
+import { AnunciosComponent } from './components/anuncios/anuncios.component';
 
 const routes: Routes = [
   {path: 'home', component: HomeComponent},
@@ -18,6 +19,7 @@ const routes: Routes = [
   {path: 'perfil', component: PerfilComponent}, 
   {path: 'registroAlumnos', component: RegistroAlumnosComponent}, 
   {path: 'registroAlumnos-Form/:id', component: RegistroAlumnosFormComponent}, 
+  {path: 'anuncios', component: AnunciosComponent}, 
   {path: '**', component: HomeComponent}
 ];
 
