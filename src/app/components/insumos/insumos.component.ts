@@ -1,0 +1,67 @@
+import { Component, OnInit } from '@angular/core';
+import { ActivatedRoute, Router } from '@angular/router';
+import { Carrito } from 'src/app/models/carrito/carrito';
+import { Insumo } from 'src/app/models/insumo/insumo';
+import { InsumosService } from 'src/app/services/insumo/insumos.service';
+
+@Component({
+  selector: 'app-insumos',
+  templateUrl: './insumos.component.html',
+  styleUrls: ['./insumos.component.css']
+})
+export class InsumosComponent implements OnInit {
+
+  insumos: Array<Insumo> = new Array<Insumo>();
+  carrito:Carrito = new Carrito;
+  insumoAEliminar:Insumo = new Insumo();
+  constructor(private insumosService: InsumosService, private router: Router,
+              private activatedRoute: ActivatedRoute) { }
+
+  ngOnInit(): void {
+    this.cargarInsumos();
+  }
+  cargarInsumos(){
+    this.insumosService.obtenerInsumos().subscribe(
+      result=>{
+        this.insumos = result;
+        console.log(this.insumos);
+      },
+      error=>{
+        console.log(error);
+      }
+    );
+  }
+  irFormulario(){
+    this.router.navigate(["insumos-form",0]);
+  }
+  agregarAlCarrito(insumo:Insumo){
+    this.carrito.arrayCarrito.push(insumo);
+    this.carrito.precioTotal+= insumo.precio;
+    this.carrito.cantidad++;
+  }
+  eliminarInsumo(insumoId: string){
+    this.insumosService.eliminarInsumo(insumoId).subscribe(
+      result=>{
+        this.cargarInsumos();
+      },
+      error=>{
+        console.log(error);
+      }
+    );
+  }
+  checkout(){
+    this.insumosService.checkout(this.carrito.arrayCarrito).subscribe(
+      (result: any) => {
+        console.log(result);
+        const initPoint = result.init_point;
+        window.open(initPoint, "_blank"); // Abre enlace en nueva pestaña
+        this.router.navigate(["insumos"]);
+        this.cargarInsumos();
+        this.carrito = new Carrito();
+      },
+      error=>{
+        console.log(error);
+      }
+    );
+  }
+}

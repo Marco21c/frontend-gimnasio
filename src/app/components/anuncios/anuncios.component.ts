@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { AnunciosService } from 'src/app/services/anuncios/anuncios.service';
+import { AnunciosService } from 'src/app/services/anuncio/anuncios.service';
 
 @Component({
   selector: 'app-anuncios',
