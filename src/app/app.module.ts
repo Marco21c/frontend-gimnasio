@@ -19,6 +19,8 @@ import { RegistroAlumnosComponent } from './components/registro-alumnos/registro
 import { RegistroAlumnosFormComponent } from './components/registro-alumnos-form/registro-alumnos-form.component';
 import { TokenInterceptorService } from './services/token-interceptor/token-interceptor.service';
 import { AnunciosComponent } from './components/anuncios/anuncios.component';
+import { InsumosComponent } from './components/insumos/insumos.component';
+import { InsumosFormComponent } from './components/insumos-form/insumos-form.component';
 
 @NgModule({
   declarations: [
@@ -34,7 +36,9 @@ import { AnunciosComponent } from './components/anuncios/anuncios.component';
     RutinasComponent,
     RegistroAlumnosComponent,
     RegistroAlumnosFormComponent,
-    AnunciosComponent
+    AnunciosComponent,
+    InsumosComponent,
+    InsumosFormComponent
   ],
   imports: [
     BrowserModule,

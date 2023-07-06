@@ -1,0 +1,28 @@
+.card:hover {
+    transform: translateY(-5px);
+    transition: all 0.3s ease;
+}
+
+.navbar-brand {
+    color: black;
+}
+
+.navbar-toggler {
+    background-color: rgb(128, 128, 128);
+    opacity: 75%;
+}
+
+.btnpagar {
+    min-width: 15rem;
+    margin-bottom: 0.5rem;
+}
+
+svg {
+    position: absolute;
+    right: 0.5rem;
+    top: 0.5rem;
+}
+
+#btnAgregar {
+    margin: 2rem 1rem
+}
