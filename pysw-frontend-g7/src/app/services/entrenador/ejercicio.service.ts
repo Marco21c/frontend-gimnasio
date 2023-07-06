@@ -7,7 +7,7 @@ import { Observable } from 'rxjs';
 })
 export class EjercicioService {
 
-  urlBase: string = "http://localhost:3000";
+  urlBase: string = "http://localhost:3000/api/";
 
   constructor(private _http: HttpClient) {
 
@@ -18,6 +18,6 @@ export class EjercicioService {
       headers: new HttpHeaders({}),
       params: new HttpParams()
     }
-    return this._http.get(this.urlBase, httpOptions);
+    return this._http.get(this.urlBase + 'entrenador/ejercicios', httpOptions);
   }
 }

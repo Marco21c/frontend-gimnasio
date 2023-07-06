@@ -7,7 +7,7 @@ import { Observable } from 'rxjs';
 })
 export class RutinaService {
 
-  urlbase: string = "http://localhost:3000/api/admin/entrenadores";
+  urlbase: string = "http://localhost:3000/api/";
 
   constructor(private _http: HttpClient) {
 
@@ -18,7 +18,7 @@ export class RutinaService {
       headers: new HttpHeaders({}),
       params: new HttpParams()
     }
-    return this._http.get("http://localhost:3000/api/admin/entrenadores", httpOptions);
+    return this._http.get(this.urlbase + "admin/entrenadores", httpOptions);
   }
 
 }
