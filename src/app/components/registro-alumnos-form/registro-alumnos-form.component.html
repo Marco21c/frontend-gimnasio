@@ -6,7 +6,7 @@
                 <form #alumnoForm="ngForm">
                     <div class="mb-3">
                         <label for="nombres" class="form-label">Nombres (*)</label>
-                        <input type="nombres" class="form-control" id="nombres" name="nombres"
+                        <input type="text" class="form-control" id="nombres" name="nombres"
                             [(ngModel)]="alumno.nombres" required #nombres="ngModel" />
                     </div>
                     <div *ngIf="(nombres.invalid && (nombres.dirty || nombres.touched))" class="alert alert-danger">
