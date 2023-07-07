@@ -1,7 +1,7 @@
 <button id="btnAgregar" type="button" class="btn btn-primary" (click)="irFormulario()">Agregar Insumo</button>
 <nav class="navbar navbar-dark" aria-label="Dark offcanvas navbar" style="margin-bottom: 2rem;">
     <div class="container-fluid">
-        <h1 class="navbar-brand">Cosmética Natural</h1>
+        <h1 class="navbar-brand">Insumos de Gimnasio</h1>
         <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasNavbarDark"
             aria-controls="offcanvasNavbarDark" aria-label="Toggle navigation">
             <span style="display: flex; align-items: center;">
@@ -52,7 +52,7 @@
                 </ul>
             </div>
             <div class="text-center">
-                <button type="button" class="btn btn-danger btnpagar" (click)="checkout()">Pagar</button>
+                <button type="button" class="btn btn-danger btnpagar" data-bs-toggle="modal" data-bs-target="#pagoModal" >Pagar</button>
             </div>
 
         </div>
@@ -60,13 +60,13 @@
 </nav>
 
 
-
+<!--Cards-->
 <div class="container">
     <div class="row">
-        <div class="col-sm-6 col-md-4 col-lg-3" *ngFor="let insumo of insumos; let i = index;">
+        <div class="col-sm-6 col-md-4 col-lg-3 tarjetas" *ngFor="let insumo of insumos; let i = index;">
             <div class="card h-100">
                 <img class="card-img-top" [src]="insumo.imagen" alt="Card image cap">
-                <svg xmlns="http://www.w3.org/2000/svg" width="27" height="27" fill="red" class="bi bi-trash3-fill"
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="red" class="bi bi-trash3-fill"
                     viewBox="0 0 16 16" data-bs-toggle="modal" data-bs-target="#exampleModal"
                     (click)="insumoAEliminar = insumo">
                     <path
@@ -87,7 +87,7 @@
         </div>
     </div>
 </div>
-
+<!--Modal para eliminar producto-->
 <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
     <div class="modal-dialog">
         <div class="modal-content">
@@ -106,3 +106,33 @@
         </div>
     </div>
 </div>
+<!--Modal para elegir forma de pago-->
+<div class="modal fade" id="pagoModal" tabindex="-1" aria-labelledby="pagoModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fs-5" id="exampleModalLabel">Forma de Pago</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form>
+                    <div class="mb-3">
+                        <label for="formaPago" class="form-label">Seleccionar forma de pago:</label>
+                        <select class="form-select" id="formaPago" [(ngModel)]="pago.medioPago" name="formaPago">
+                            <option value="efectivo">Efectivo</option>
+                            <option value="transferencia">Transferencia</option>
+                            <option value="debito">Debito</option>
+                            <option value="credito">Crédito</option>
+                            <option value="qr">QR</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer d-flex justify-content-center">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                <button type="button" class="btn btn-danger" (click)="pagarInsumo()">Pagar</button>
+            </div>
+        </div>
+    </div>
+</div>
+

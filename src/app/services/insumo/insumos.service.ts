@@ -30,4 +30,10 @@ export class InsumosService {
     const body = JSON.stringify(insumos);
     return this._http.post(this.urlBase + "/insumo/checkout", body, { headers: headers });
   }
+  actualizarStock(insumos: Array<any>){
+    const headers = new HttpHeaders().set('Content-Type', 'application/json');
+    const body = JSON.stringify(insumos);
+    console.log(insumos);
+    return this._http.post(this.urlBase + "/insumo/actualizar", body, { headers: headers });
+  }
 }
