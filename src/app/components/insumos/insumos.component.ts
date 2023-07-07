@@ -59,7 +59,6 @@ export class InsumosComponent implements OnInit {
     this.pagoService.crearPago(this.pago).subscribe(
       result => {
         console.log(result);
-        alert("Pago creado");
         this.actualizarCantidad();
         if (this.pago.medioPago == "efectivo" || this.pago.medioPago == "transferencia") {
           alert("TODO: crear factura")
@@ -111,5 +110,8 @@ export class InsumosComponent implements OnInit {
         console.log(error);
       }
     );
+  }
+  irTotalVentas(){
+    this.router.navigate(["insumos-ventas"]);
   }
 }  

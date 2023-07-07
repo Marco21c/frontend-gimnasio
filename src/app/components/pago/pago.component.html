@@ -91,7 +91,7 @@
                     <th scope="row">{{p._id}}</th>
                     <td>{{p.fecha | date:'dd/MM/yyyy'}}</td>
                     <td>{{p.medioPago}}</td>
-                    <td>{{p.total}}</td>
+                    <td>{{"$ " + p.total}}</td>
                     <td>{{p.plan.nombre }}</td>
                     <td>{{p.alumno.apellidos + ", " + p.alumno.nombres}}</td>
                 </tr>

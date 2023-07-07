@@ -48,7 +48,7 @@ export class PagoComponent implements OnInit {
       }
     );
   }
-  cargarPagos(){
+  cargarPagos() {
     this.pagoService.getPagosFiltro("plan").subscribe(
       result => {
         this.pagos = result;
@@ -66,30 +66,28 @@ export class PagoComponent implements OnInit {
     this.pagoService.crearPago(this.pago).subscribe(
       result => {
         console.log(result);
-        alert("Pago creado");
-        location.reload();
-      },
-      error => {
-        console.log(error);
-      }
-    );
-    if (this.pago.medioPago == "efectivo" || this.pago.medioPago == "transferencia") {
-      alert("TODO: crear factura")
-    } else {
-
-      this.pagoService.checkout(this.pago).subscribe(
-        (result: any) => {
-          console.log(result);
-          const initPoint = result.init_point;
-          window.open(initPoint, "_blank"); // Abre enlace en nueva pestaña
+        if (this.pago.medioPago == "efectivo" || this.pago.medioPago == "transferencia") {
+          alert("TODO: crear factura")
           location.reload();
-          this.pago = new Pago();
-          
+        } else {
+          this.pagoService.checkout(this.pago).subscribe(
+            (result: any) => {
+              console.log(result);
+              const initPoint = result.init_point;
+              window.open(initPoint, "_blank"); // Abre enlace en nueva pestaña
+              this.pago = new Pago();
+              location.reload();
+            },
+            error => {
+              console.log(error);
+            }
+          );
+          }
         },
         error => {
           console.log(error);
         }
-      );
-    }
+    );
   }
 }
+

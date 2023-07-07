@@ -23,6 +23,7 @@ import { InsumosComponent } from './components/insumos/insumos.component';
 import { InsumosFormComponent } from './components/insumos-form/insumos-form.component';
 import { PagoComponent } from './components/pago/pago.component';
 import { GenerarRutinaComponent } from './components/generar-rutina/generar-rutina.component';
+import { InsumosVentasComponent } from './components/insumos-ventas/insumos-ventas.component';
 
 @NgModule({
   declarations: [
@@ -42,7 +43,8 @@ import { GenerarRutinaComponent } from './components/generar-rutina/generar-ruti
     InsumosComponent,
     InsumosFormComponent,
     PagoComponent,
-    GenerarRutinaComponent
+    GenerarRutinaComponent,
+    InsumosVentasComponent
   ],
   imports: [
     BrowserModule,

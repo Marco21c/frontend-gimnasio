@@ -12,6 +12,7 @@ import { AnunciosComponent } from './components/anuncios/anuncios.component';
 import { InsumosComponent } from './components/insumos/insumos.component';
 import { InsumosFormComponent } from './components/insumos-form/insumos-form.component';
 import { PagoComponent } from './components/pago/pago.component';
+import { InsumosVentasComponent } from './components/insumos-ventas/insumos-ventas.component';
 
 const routes: Routes = [
   {path: 'home', component: HomeComponent},
@@ -25,6 +26,7 @@ const routes: Routes = [
   {path: 'anuncios', component: AnunciosComponent}, 
   {path: 'insumos', component: InsumosComponent}, 
   {path: 'insumos-form/:id', component: InsumosFormComponent}, 
+  {path: 'insumos-ventas', component: InsumosVentasComponent}, 
   {path: 'pago', component: PagoComponent}, 
   {path: '**', component: HomeComponent}
 ];
