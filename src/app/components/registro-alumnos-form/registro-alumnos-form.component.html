@@ -145,7 +145,12 @@
                         <label for="rol" class="form-label">Rol</label>
                         <input type="text" class="form-control" id="rol" name="rol" disabled="" [(ngModel)]="alumno.user.rol" />
                     </div>
-
+                    <div class="mb-3 form-check">
+                        <input type="checkbox" class="form-check-input" id="destacado" name="destacado"
+                            [(ngModel)]="enviarCred">
+                        <label class="form-check-label" for="destacado">Enviar Credenciales</label>
+                    </div>
+                    <br>
 
                     <button [disabled]="!alumnoForm.form.valid" class="btn btn-primary" *ngIf="action=='new'"
                         (click)="guardarAlumno()">Registrar</button>

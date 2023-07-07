@@ -38,9 +38,10 @@ export class AlumnoService {
     const body = JSON.stringify(alumno);
     return this._http.put(this.urlBase + "/" + alumno._id, body, { headers: headers });
   }
-  
-
   public eliminarAlumno(id: string): Observable<any> {
     return this._http.delete("http://localhost:3000/api/admin/alumnos/" + id);
+  }
+  public enviarCredenciales(id: string): Observable<any> {
+    return this._http.post("http://localhost:3000/api/admin/alumno/" + id, null);
   }
 }

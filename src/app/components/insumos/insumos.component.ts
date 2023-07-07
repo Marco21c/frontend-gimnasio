@@ -2,7 +2,9 @@ import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Carrito } from 'src/app/models/carrito/carrito';
 import { Insumo } from 'src/app/models/insumo/insumo';
+import { Pago } from 'src/app/models/pago/pago';
 import { InsumosService } from 'src/app/services/insumo/insumos.service';
+import { PagoService } from 'src/app/services/pago/pago.service';
 
 @Component({
   selector: 'app-insumos',
@@ -14,8 +16,10 @@ export class InsumosComponent implements OnInit {
   insumos: Array<Insumo> = new Array<Insumo>();
   carrito:Carrito = new Carrito;
   insumoAEliminar:Insumo = new Insumo();
+  pago:Pago = new Pago();
+
   constructor(private insumosService: InsumosService, private router: Router,
-              private activatedRoute: ActivatedRoute) { }
+              private activatedRoute: ActivatedRoute, private pagoService:PagoService) { }
 
   ngOnInit(): void {
     this.cargarInsumos();
@@ -49,6 +53,7 @@ export class InsumosComponent implements OnInit {
       }
     );
   }
+
   checkout(){
     this.insumosService.checkout(this.carrito.arrayCarrito).subscribe(
       (result: any) => {
