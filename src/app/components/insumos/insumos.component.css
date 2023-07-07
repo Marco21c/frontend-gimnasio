@@ -1,5 +1,6 @@
 .card:hover {
     transform: translateY(-5px);
+    box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.4);
     transition: all 0.3s ease;
 }
 
@@ -25,4 +26,11 @@ svg {
 
 #btnAgregar {
     margin: 2rem 1rem
+}
+.tarjetas{
+    margin-bottom: 1rem;
+}
+img{
+    max-height: 17rem;
+    object-fit: contain;
 }

@@ -14,47 +14,69 @@ import { PagoService } from 'src/app/services/pago/pago.service';
 export class InsumosComponent implements OnInit {
 
   insumos: Array<Insumo> = new Array<Insumo>();
-  carrito:Carrito = new Carrito;
-  insumoAEliminar:Insumo = new Insumo();
-  pago:Pago = new Pago();
+  carrito: Carrito = new Carrito;
+  insumoAEliminar: Insumo = new Insumo();
+  pago: Pago = new Pago();
 
   constructor(private insumosService: InsumosService, private router: Router,
-              private activatedRoute: ActivatedRoute, private pagoService:PagoService) { }
+    private activatedRoute: ActivatedRoute, private pagoService: PagoService) { }
 
   ngOnInit(): void {
     this.cargarInsumos();
   }
-  cargarInsumos(){
+  cargarInsumos() {
     this.insumosService.obtenerInsumos().subscribe(
-      result=>{
+      result => {
         this.insumos = result;
         console.log(this.insumos);
       },
-      error=>{
+      error => {
         console.log(error);
       }
     );
   }
-  irFormulario(){
-    this.router.navigate(["insumos-form",0]);
+  irFormulario() {
+    this.router.navigate(["insumos-form", 0]);
   }
-  agregarAlCarrito(insumo:Insumo){
+  agregarAlCarrito(insumo: Insumo) {
     this.carrito.arrayCarrito.push(insumo);
-    this.carrito.precioTotal+= insumo.precio;
+    this.carrito.precioTotal += insumo.precio;
     this.carrito.cantidad++;
   }
-  eliminarInsumo(insumoId: string){
+  eliminarInsumo(insumoId: string) {
     this.insumosService.eliminarInsumo(insumoId).subscribe(
-      result=>{
+      result => {
         this.cargarInsumos();
       },
-      error=>{
+      error => {
         console.log(error);
       }
     );
   }
+  pagarInsumo() {
+    this.pago.total = this.carrito.precioTotal;
+    this.pago.insumos = this.carrito.arrayCarrito;
+    this.pagoService.crearPago(this.pago).subscribe(
+      result => {
+        console.log(result);
+        alert("Pago creado");
+        this.actualizarCantidad();
+        if (this.pago.medioPago == "efectivo" || this.pago.medioPago == "transferencia") {
+          alert("TODO: crear factura")
+          location.reload();
+        } else {
+          this.checkout();
+        }
+      },
+      error => {
+        console.log(error);
+      }
+    );
 
-  checkout(){
+  }
+
+  checkout() {
+    console.log(this.checkout);
     this.insumosService.checkout(this.carrito.arrayCarrito).subscribe(
       (result: any) => {
         console.log(result);
@@ -63,10 +85,31 @@ export class InsumosComponent implements OnInit {
         this.router.navigate(["insumos"]);
         this.cargarInsumos();
         this.carrito = new Carrito();
+        location.reload();
       },
-      error=>{
+      error => {
         console.log(error);
       }
     );
   }
-}
+  actualizarCantidad() {
+    const nuevoArrayCarrito = this.carrito.arrayCarrito.reduce((resultado: any[], insumo: any) => {
+      const existente = resultado.find((item: any) => item._id === insumo._id);
+      if (existente) {
+        existente.cantidad++;
+      } else {
+        resultado.push({ _id: insumo._id, cantidad: 1 });
+      }
+      return resultado;
+    }, []);
+
+    this.insumosService.actualizarStock(nuevoArrayCarrito).subscribe(
+      result => {
+        console.log(result);
+      },
+      error => {
+        console.log(error);
+      }
+    );
+  }
+}  
