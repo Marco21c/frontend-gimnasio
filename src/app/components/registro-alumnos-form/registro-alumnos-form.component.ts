@@ -79,7 +79,6 @@ export class RegistroAlumnosFormComponent implements OnInit {
     this.alumnoService.modificarAlumno(this.alumno).subscribe(
       result => {
         console.log(result);
-        alert("Alumno modificado");
         this.router.navigate(["registroAlumnos"]);
       },
       error => {
