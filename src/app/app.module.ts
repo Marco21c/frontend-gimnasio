@@ -21,6 +21,7 @@ import { TokenInterceptorService } from './services/token-interceptor/token-inte
 import { AnunciosComponent } from './components/anuncios/anuncios.component';
 import { InsumosComponent } from './components/insumos/insumos.component';
 import { InsumosFormComponent } from './components/insumos-form/insumos-form.component';
+import { PagoComponent } from './components/pago/pago.component';
 
 @NgModule({
   declarations: [
@@ -38,7 +39,8 @@ import { InsumosFormComponent } from './components/insumos-form/insumos-form.com
     RegistroAlumnosFormComponent,
     AnunciosComponent,
     InsumosComponent,
-    InsumosFormComponent
+    InsumosFormComponent,
+    PagoComponent
   ],
   imports: [
     BrowserModule,

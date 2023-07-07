@@ -18,7 +18,7 @@ export class RegistroAlumnosFormComponent implements OnInit {
   alumno: Alumno = new Alumno;
   action: String = "new";
   planes: Array<Plan> = new Array<Plan>();
-
+  enviarCred:boolean=false;
   constructor(private alumnoService: AlumnoService, private router: Router,
     private activatedRoute: ActivatedRoute, private planService: PlanService,
     private usuarioServicio: UserService) {
@@ -38,8 +38,17 @@ export class RegistroAlumnosFormComponent implements OnInit {
 
   public guardarAlumno() {
     this.usuarioServicio.createUserAlumno(mapAlumnoToDTO(this.alumno)).subscribe(
-      result => {
+      (result: any) => {
         console.log(result);
+        if(this.enviarCred)
+          this.alumnoService.enviarCredenciales(result.userId).subscribe(
+            result=>{
+              alert("Credenciales enviadas");
+            },
+            error => {
+              console.log(error);
+            }
+          );
         this.router.navigate(["registroAlumnos"]);
       },
       error => {
