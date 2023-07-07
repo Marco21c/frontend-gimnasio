@@ -23,8 +23,7 @@ export class AnunciosComponent implements OnInit {
     this.anunciosService.postearAnuncioFB(this.message).subscribe(
       result => {
         console.log(result);
-        alert("Anuncio posteado con exito");
-        this.router.navigate(["anuncios"]);
+        location.reload();
       },
       error => {
         console.log(error);
@@ -35,9 +34,7 @@ export class AnunciosComponent implements OnInit {
     this.anunciosService.postearAnuncioImgFB(this.message, this.imagenUrl).subscribe(
       result => {
         console.log(result);
-        //TODO: quitar el alert y reeplazarlo
-        alert("Anuncio posteado con exito");
-        this.router.navigate(["anuncios"]);
+        location.reload();
       },
       error => {
         console.log(error);

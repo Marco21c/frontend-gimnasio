@@ -19,7 +19,11 @@
                     <td>{{p.fecha | date:'dd/MM/yyyy'}}</td>
                     <td>{{p.medioPago}}</td>
                     <td>{{"$ " + p.total}}</td>
-                    <td>{{p.insumos }}</td>
+                    <td>
+                        <ul>
+                            <li *ngFor="let i of p.insumos">{{i.nombre}}</li>
+                        </ul>
+                    </td>
                 </tr>
         
             </tbody>

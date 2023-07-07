@@ -31,7 +31,6 @@ export class InsumosFormComponent implements OnInit {
   guardarInsumo(){
     this.insumoService.guardarInsumo(this.insumo).subscribe(
       result=>{
-        alert("Insumo guardado con exito")
         this.router.navigate(["insumos"]);
       },
       error=>{
