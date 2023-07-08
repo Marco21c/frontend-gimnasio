@@ -47,14 +47,14 @@
                         <option *ngFor="let ej of ejerciciosList" [value]="ej._id">{{ ej.nombre }}</option>
                      </select>
                   </div>
-                  <div class="mb-3">
+                  <!-- <div class="mb-3">
                      <label for="entrenador" class="form-label">Entrenador: </label>
                      <select [(ngModel)]="rutina.entrenador" id="entrenador" name="entrenador" class="form-select">
                         <option value="">Seleccione una Entrenador</option>
                         <option *ngFor="let en of entrenadoresList" value="{{en._id}}">{{en.nombres}}, {{en.apellidos}}
                         </option>
                      </select>
-                  </div>
+                  </div> -->
                   <div class="mb-4">
                      <label for="alumno" class="form-label">Alumno: </label>
                      <select [(ngModel)]="alumnoId" id="alumno" name="alumno" class="form-select">
@@ -67,7 +67,7 @@
                      <input type="checkbox" class="form-check-input" id="exampleCheck1">
                      <label class="form-check-label" for="exampleCheck1">Asistencia</label>
                   </div> -->
-                  <button type="submit" class="btn btn-light">Crear Rutina</button>
+                  <button (click)="agregarRutinaAlumno()" type="submit" class="btn btn-light">Crear Rutina</button>
                </form>
                <p>ejercicio: {{ejercicio._id}}</p>
             </div>

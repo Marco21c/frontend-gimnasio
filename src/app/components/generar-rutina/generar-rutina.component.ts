@@ -4,6 +4,7 @@ import { Ejercicio } from 'src/app/models/entrenador/ejercicio/ejercicio';
 import { Entrenador } from 'src/app/models/entrenador/entrenador/entrenador';
 import { Rutina } from 'src/app/models/entrenador/rutina/rutina';
 import { AlumnoService } from 'src/app/services/alumno/alumno.service';
+import { AnadirRutinaAlumnoService } from 'src/app/services/entrenador/anadir/anadir-rutina-alumno.service';
 import { EjercicioService } from 'src/app/services/entrenador/ejercicio/ejercicio.service';
 import { EntrenadorService } from 'src/app/services/entrenador/entrenador/entrenador.service';
 
@@ -20,12 +21,14 @@ export class GenerarRutinaComponent {
   alumnosList: Array<Alumno>;
   ejercicioId: string = 'na';
   alumnoId: string = '';
+  entrenadorId: any = sessionStorage.getItem("userid")
   ejercicio: any;
   ejer: Ejercicio = new Ejercicio();
   mostrarEjercicio: boolean = false;
 
   constructor(private ejercicioService: EjercicioService,
-    private entrenadorService: EntrenadorService, private alumnoService: AlumnoService) {
+    private entrenadorService: EntrenadorService, private alumnoService: AlumnoService, 
+    private anadirRutinaService: AnadirRutinaAlumnoService) {
     
     this.rutina = new Rutina();
     this.ejerciciosList = new Array<Ejercicio>();
@@ -87,7 +90,7 @@ export class GenerarRutinaComponent {
 
   async mostrarDescEjercicio(id: string) {
     try {
-      console.log(id)
+      console.log(id);
       if(id == "na"){
         this.mostrarEjercicio = false;
       } else {
@@ -108,9 +111,14 @@ export class GenerarRutinaComponent {
 
   public async agregarRutinaAlumno() {
     try {
-      
-
-
+      const res = this.anadirRutinaService.putRutinaAlumno(this.alumnoId, this.entrenadorId, this.rutina).subscribe(
+        result => {
+          console.log(result)
+        },
+        error => {
+          console.log(error)
+        }
+      )
     } catch (error) {
       console.log(error)
     }

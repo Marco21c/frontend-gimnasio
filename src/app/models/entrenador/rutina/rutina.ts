@@ -1,6 +1,7 @@
 import { Ejercicio } from "../ejercicio/ejercicio";
 import { Entrenador } from "../entrenador/entrenador";
 
+
 export class Rutina {
 
    _id!:string;
