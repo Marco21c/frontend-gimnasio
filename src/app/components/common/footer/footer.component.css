@@ -1,12 +1,12 @@
 .container-fluid{
-    background-image: url(../../../assets/images/footerbackground.jpg);
+    background-image: url(src/assets/images/footerbackground.jpg);
 }
 footer{
     margin: 0;
     padding: 0;
 }
 .socialMedia{
-    display: flex; 
+    display: flex;
     justify-content: flex-end;
     margin: 0;
     padding: 0;
