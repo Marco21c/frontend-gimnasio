@@ -1,5 +1,6 @@
 import { Plan } from "../plan/plan";
 import { Usuario } from "../usuario/usuario";
+import {Rutina} from "../rutina/rutina";
 
 export class Alumno {
     _id!:string;
@@ -17,7 +18,7 @@ export class Alumno {
     nivelFisico!:string;
     user!:Usuario;
     plan!:Plan;
-    rutinas!:Array<any>;
+    rutinas!:Array<Rutina>;
     publicaciones!:Array<any>;
 
     /**

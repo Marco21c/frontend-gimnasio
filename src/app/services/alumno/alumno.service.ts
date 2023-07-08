@@ -24,11 +24,11 @@ export class AlumnoService {
    * ● integrar los días de asistencia con el calendario de gmail (TODO)
    */
   public getAsistencias(idAlumno: any): Observable<any> {
-    return this._http.get(this.urlBase+idAlumno+'/asistencias');
+    return this._http.get(this.urlBase+'/'+idAlumno+'/asistencias');
   }
 
   public getRutinas(idAlumno: any): Observable<any> {
-    return this._http.get(this.urlBase+idAlumno+'/rutinas');
+    return this._http.get(this.urlBase+'/'+idAlumno+'/rutinas');
   }
 
   public getPagosRealizados(idAlumno: any): Observable<any> {
