@@ -1,6 +1,7 @@
 import {Component, OnInit} from '@angular/core';
 import {AlumnoService} from "../../../services/alumno/alumno.service";
 import {Alumno} from "../../../models/alumno/alumno";
+import {Router} from "@angular/router";
 
 @Component({
   selector: 'app-alumno-home', templateUrl: './alumno-home.component.html', styleUrls: ['./alumno-home.component.css']
@@ -9,7 +10,10 @@ export class AlumnoHomeComponent implements OnInit {
   id!: any;
   alumno !: Alumno;
 
-  constructor(private alumnoService: AlumnoService) {
+  constructor(private alumnoService: AlumnoService,
+              private router: Router
+  ) {
+    this.alumno = new Alumno();
   }
 
   ngOnInit(): void {
@@ -28,4 +32,7 @@ export class AlumnoHomeComponent implements OnInit {
     });
   }
 
+  editarDatosPersonales() {
+    this.router.navigate(['alumno-perfil-editar']);
+  }
 }
