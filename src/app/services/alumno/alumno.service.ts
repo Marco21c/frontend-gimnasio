@@ -1,4 +1,4 @@
-import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { Alumno } from 'src/app/models/alumno/alumno';
@@ -9,16 +9,37 @@ import { Alumno } from 'src/app/models/alumno/alumno';
 export class AlumnoService {
 
   urlBase: string;
+
   constructor(private _http: HttpClient) {
     this.urlBase = "http://localhost:3000/api/alumno";
   }
 
+  /**
+   * TODO:
+   * ● Ver asistencia: podrá visualizar los días que asistió (ASISTENCIAS)
+   * ● Ver rutinas: consultar rutinas asignadas (RUTINAS)
+   * ● Pago de cuotas: visualizar los pagos realizados (MIS PAGOS)
+   * ● Podrá subir fotos y llevar un control de peso (PERFIL)
+   * ● Modificar sus datos personales (PERFIL)
+   * ● integrar los días de asistencia con el calendario de gmail (TODO)
+   */
+  public getAsistencias(idAlumno: any): Observable<any> {
+    return this._http.get(this.urlBase+idAlumno+'/asistencias');
+  }
+
+  public getRutinas(idAlumno: any): Observable<any> {
+    return this._http.get(this.urlBase+idAlumno+'/rutinas');
+  }
+
+  public getPagosRealizados(idAlumno: any): Observable<any> {
+    // return this._http.get(this.urlBase+idAlumno+'/pagos');
+    return this._http.get(this.urlBase+idAlumno+'/rutinas');
+  }
 
   public getAlumnos(): Observable<any> {
 
     const httpOptions = {
-      headers: new HttpHeaders({
-      })
+      headers: new HttpHeaders({})
     };
 
     return this._http.get(this.urlBase);

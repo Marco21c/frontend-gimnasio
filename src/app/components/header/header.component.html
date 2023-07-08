@@ -20,16 +20,20 @@
           Login
         </button>
         <button type="button" class="btn btn-warning" *ngIf="!loginService.userLoggedIn()">Sign-up</button>
-        
+
         <div class="dropdown" *ngIf="loginService.userLoggedIn()">
           <button class="btn btn-outline-light dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
             {{loginService.userLogged()}}
           </button>
+          <!--          OPCIONES DISPONIBLES PARA ROL ALUMNO-->
           <ul class="dropdown-menu dropdown-menu-dark" *ngIf="loginService.userRolLogged() == 'ALUMNO'">
-            <li><a class="dropdown-item active" [routerLink]="['perfil']">Perfil</a></li>
-            <li><a class="dropdown-item" href="#">Alumno</a></li>
-            <li><a class="dropdown-item" href="#">Something else here</a></li>
-            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item active" [routerLink]="['alumno-perfil']">Ir a mi perfil</a></li>
+            <li><a class="dropdown-item" [routerLink]="['alumno-asistencias']">Ver mis asistencias</a></li>
+            <li><a class="dropdown-item" [routerLink]="['alumno-rutinas']">Ver mis rutinas</a></li>
+            <li><a class="dropdown-item" [routerLink]="['alumno-pagos']">Ver mis pagos</a></li>
+            <li>
+              <hr class="dropdown-divider">
+            </li>
             <li><a class="dropdown-item" [routerLink]="['login']" (click)="logout()">Logout</a></li>
           </ul>
           <ul class="dropdown-menu dropdown-menu-dark" *ngIf="loginService.userRolLogged() == 'ENTRENADOR'">

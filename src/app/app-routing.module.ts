@@ -13,21 +13,31 @@ import { InsumosComponent } from './components/insumos/insumos.component';
 import { InsumosFormComponent } from './components/insumos-form/insumos-form.component';
 import { PagoComponent } from './components/pago/pago.component';
 import { InsumosVentasComponent } from './components/insumos-ventas/insumos-ventas.component';
+import {AlumnoHomeComponent} from "./components/alumno/alumno-home/alumno-home.component";
+import {AlumnoAsistenciasComponent} from "./components/alumno/alumno-asistencias/alumno-asistencias.component";
+import {AlumnoRutinasComponent} from "./components/alumno/alumno-rutinas/alumno-rutinas.component";
+import {AlumnoPagoCuotasComponent} from "./components/alumno/alumno-pago-cuotas/alumno-pago-cuotas.component";
 
 const routes: Routes = [
   {path: 'home', component: HomeComponent},
   {path: 'contacto', component: ContactoComponent},
   {path: 'instalaciones', component: InstalacionesComponent},
-  {path: 'login', component: LoginComponent}, 
-  {path: 'plan', component: PlanComponent}, 
-  {path: 'perfil', component: PerfilComponent}, 
-  {path: 'registroAlumnos', component: RegistroAlumnosComponent}, 
-  {path: 'registroAlumnos-Form/:id', component: RegistroAlumnosFormComponent}, 
-  {path: 'anuncios', component: AnunciosComponent}, 
-  {path: 'insumos', component: InsumosComponent}, 
-  {path: 'insumos-form/:id', component: InsumosFormComponent}, 
-  {path: 'insumos-ventas', component: InsumosVentasComponent}, 
-  {path: 'pago', component: PagoComponent}, 
+  {path: 'login', component: LoginComponent},
+  {path: 'plan', component: PlanComponent},
+  {path: 'perfil', component: PerfilComponent},
+  {path: 'registroAlumnos', component: RegistroAlumnosComponent},
+  {path: 'registroAlumnos-Form/:id', component: RegistroAlumnosFormComponent},
+  {path: 'anuncios', component: AnunciosComponent},
+  {path: 'insumos', component: InsumosComponent},
+  {path: 'insumos-form/:id', component: InsumosFormComponent},
+  {path: 'insumos-ventas', component: InsumosVentasComponent},
+  {path: 'pago', component: PagoComponent},
+
+  {path: 'alumno-perfil', component: AlumnoHomeComponent},
+  {path: 'alumno-asistencias', component: AlumnoAsistenciasComponent},
+  {path: 'alumno-rutinas', component: AlumnoRutinasComponent},
+  {path: 'alumno-pagos', component: AlumnoPagoCuotasComponent},
+
   {path: '**', component: HomeComponent}
 ];
 

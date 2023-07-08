@@ -24,6 +24,11 @@ import { InsumosFormComponent } from './components/insumos-form/insumos-form.com
 import { PagoComponent } from './components/pago/pago.component';
 import { GenerarRutinaComponent } from './components/generar-rutina/generar-rutina.component';
 import { InsumosVentasComponent } from './components/insumos-ventas/insumos-ventas.component';
+import { AlumnoHomeComponent } from './components/alumno/alumno-home/alumno-home.component';
+import { AlumnoAsistenciasComponent } from './components/alumno/alumno-asistencias/alumno-asistencias.component';
+import { AlumnoRutinasComponent } from './components/alumno/alumno-rutinas/alumno-rutinas.component';
+import { AlumnoPagoCuotasComponent } from './components/alumno/alumno-pago-cuotas/alumno-pago-cuotas.component';
+import { AlumnoFormModificarComponent } from './components/alumno/alumno-form-modificar/alumno-form-modificar.component';
 
 @NgModule({
   declarations: [
@@ -44,7 +49,12 @@ import { InsumosVentasComponent } from './components/insumos-ventas/insumos-vent
     InsumosFormComponent,
     PagoComponent,
     GenerarRutinaComponent,
-    InsumosVentasComponent
+    InsumosVentasComponent,
+    AlumnoHomeComponent,
+    AlumnoAsistenciasComponent,
+    AlumnoRutinasComponent,
+    AlumnoPagoCuotasComponent,
+    AlumnoFormModificarComponent
   ],
   imports: [
     BrowserModule,
