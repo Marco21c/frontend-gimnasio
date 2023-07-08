@@ -17,6 +17,7 @@ import {AlumnoHomeComponent} from "./components/alumno/alumno-home/alumno-home.c
 import {AlumnoAsistenciasComponent} from "./components/alumno/alumno-asistencias/alumno-asistencias.component";
 import {AlumnoRutinasComponent} from "./components/alumno/alumno-rutinas/alumno-rutinas.component";
 import {AlumnoPagoCuotasComponent} from "./components/alumno/alumno-pago-cuotas/alumno-pago-cuotas.component";
+import { GenerarRutinaComponent } from './components/generar-rutina/generar-rutina.component';
 
 const routes: Routes = [
   {path: 'home', component: HomeComponent},
@@ -38,6 +39,7 @@ const routes: Routes = [
   {path: 'alumno-rutinas', component: AlumnoRutinasComponent},
   {path: 'alumno-pagos', component: AlumnoPagoCuotasComponent},
 
+  {path: 'generar-rutina', component: GenerarRutinaComponent},
   {path: '**', component: HomeComponent}
 ];
 
