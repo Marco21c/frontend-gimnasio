@@ -33,7 +33,7 @@ export class PagoService {
   }
 
   //Opciones de filtro: plan, insumo
-  public getPagosFiltro(filtro:string): Observable<any> {
+  public getPagosFiltro(filtro: string): Observable<any> {
     const httpOptions = {
       headers: new HttpHeaders({
       })
@@ -54,9 +54,13 @@ export class PagoService {
   public eliminarPago(id: string): Observable<any> {
     return this._http.delete(this.urlBase + id);
   }
-  checkout(pago:Pago){
+  checkout(pago: Pago) {
     const headers = new HttpHeaders().set('Content-Type', 'application/json');
     const body = JSON.stringify(pago);
     return this._http.post(this.urlBase + "/checkout/plan", body, { headers: headers });
+  }
+  public enviarFacturaPago(idPago: number): Observable<any> {
+    const headers = new HttpHeaders().set('Content-Type', 'application/json');
+    return this._http.post("http://localhost:3000/api/admin/pago/" + idPago, { headers: headers });
   }
 }

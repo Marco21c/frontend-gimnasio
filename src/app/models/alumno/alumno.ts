@@ -38,7 +38,7 @@ export class Alumno {
         celular!:string;
         domicilio!:string;
         email!:string;
-        fechaInscripcion:string = new Date().toISOString().substring(0, 10);
+        fechaInscripcion!:string;
         fotoPerfil!:string;
         pesoInicial!:number;
         pesoActual!:number;

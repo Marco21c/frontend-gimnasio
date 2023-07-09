@@ -13,6 +13,13 @@ import { InsumosComponent } from './components/insumos/insumos.component';
 import { InsumosFormComponent } from './components/insumos-form/insumos-form.component';
 import { PagoComponent } from './components/pago/pago.component';
 import { InsumosVentasComponent } from './components/insumos-ventas/insumos-ventas.component';
+import { EstadisticasComponent } from './components/estadisticas/estadisticas.component';
+import { EstadisticasPagoComponent } from './components/estadisticas-pago/estadisticas-pago.component';
+import { EstadisticasIngresoComponent } from './components/estadisticas-ingreso/estadisticas-ingreso.component';
+import { EstadisticasAsistenciaComponent } from './components/estadisticas-asistencia/estadisticas-asistencia.component';
+import { EstadisticasCuotaComponent } from './components/estadisticas-cuota/estadisticas-cuota.component';
+import { EstadisticasInsumoComponent } from './components/estadisticas-insumo/estadisticas-insumo.component';
+import { FacturaComponent } from './components/factura/factura.component';
 
 const routes: Routes = [
   {path: 'home', component: HomeComponent},
@@ -27,7 +34,14 @@ const routes: Routes = [
   {path: 'insumos', component: InsumosComponent}, 
   {path: 'insumos-form/:id', component: InsumosFormComponent}, 
   {path: 'insumos-ventas', component: InsumosVentasComponent}, 
-  {path: 'pago', component: PagoComponent}, 
+  {path: 'pago', component: PagoComponent},
+  {path: 'factura', component: FacturaComponent},
+  {path: 'estadisticas', component: EstadisticasComponent},  
+  {path: 'estadisticas-pago', component: EstadisticasPagoComponent},  
+  {path: 'estadisticas-ingreso', component: EstadisticasIngresoComponent},
+  {path: 'estadisticas-asistencia', component: EstadisticasAsistenciaComponent},
+  {path: 'estadisticas-cuota', component: EstadisticasCuotaComponent},
+  {path: 'estadisticas-insumo', component: EstadisticasInsumoComponent},
   {path: '**', component: HomeComponent}
 ];
 

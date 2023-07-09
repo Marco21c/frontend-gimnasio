@@ -1,0 +1,53 @@
+<div class="container-fluid" style="min-height: 30rem; padding: 0;">
+    <div class="row"> 
+      <div class="col-3" style="margin: 0; padding: 0; width: 200px;">
+        <div class="d-flex flex-column flex-shrink-0 p-3 text-bg-dark" style="min-height: 30rem;">
+            <hr>
+            <ul class="nav nav-pills flex-column mb-auto">
+                <li class="nav-item ">
+                    <a class="nav-link text-white" aria-current="page" (click)="irPagos()">
+                        <svg class="bi pe-none me-2" width="16" height="16"></svg>
+                        Pagos
+                    </a>
+                </li>
+                <li>
+                    <a class="nav-link text-white" (click)="irIngresos()">
+                        <svg class="bi pe-none me-2" width="16" height="16" >
+                            <use xlink:href="#speedometer2"></use>
+                        </svg>
+                        Ingresos
+                    </a>
+                </li>
+                <li>
+                    <a class="nav-link text-white active" (click)="irAsistencias()">
+                        <svg class="bi pe-none me-2" width="16" height="16">
+                            <use xlink:href="#table"></use>
+                        </svg>
+                        Asistencias
+                    </a>
+                </li>
+                <li>
+                    <a class="nav-link text-white" (click)="irCuotas()">
+                        <svg class="bi pe-none me-2" width="16" height="16">
+                            <use xlink:href="#grid"></use>
+                        </svg>
+                        Cuotas
+                    </a>
+                </li>
+                <li>
+                    <a class="nav-link text-white" (click)="irInsumos()">
+                        <svg class="bi pe-none me-2" width="16" height="16">
+                            <use xlink:href="#people-circle"></use>
+                        </svg>
+                        Insumos
+                    </a>
+                </li>
+            </ul>
+            <hr>
+        </div>
+    </div>
+        <div class="col-9">
+            ASISTENCIAS
+        </div>
+    </div>
+</div>

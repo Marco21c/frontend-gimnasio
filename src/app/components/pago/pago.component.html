@@ -2,12 +2,12 @@
     <div class="container">
         <p class="fs-3">PAGO DE PLANES</p>
         <div class="row">
-            <div class="col-6">
+            <div class="col-sm-12 col-md-9 col-lg-6">
                 <form #pagoForm="ngForm">
                     <div class="mb-3">
                         <label for="alumno" class="form-label">Alumno (*)</label>
-                        <select class="form-select" name="alumno" id='alumno' [(ngModel)]="pago.alumno"
-                            required #alumno="ngModel">
+                        <select class="form-select" name="alumno" id='alumno' [(ngModel)]="pago.alumno" required
+                            #alumno="ngModel">
                             <option [ngValue]="a" *ngFor="let a of alumnos">{{a.apellidos}}, {{a.nombres}}</option>
                         </select>
                     </div>
@@ -18,8 +18,8 @@
                     </div>
                     <div class="mb-3">
                         <label for="plan" class="form-label">Plan (*)</label>
-                        <select class="form-select" name="plan" id='plan' [(ngModel)]="pago.plan"
-                            required #plan="ngModel" (change)="selectPrecio()">
+                        <select class="form-select" name="plan" id='plan' [(ngModel)]="pago.plan" required
+                            #plan="ngModel" (change)="selectPrecio()">
                             <option [ngValue]="p" *ngFor="let p of planes">{{p.nombre}}</option>
                         </select>
                     </div>
@@ -30,13 +30,16 @@
                     </div>
                     <div class="mb-3">
                         <label for="precio" class="form-label">Precio</label>
-                        <input type="number" class="form-control" id="precio" name="precio"
-                            [(ngModel)]="pago.total" #precio="ngModel" disabled=""/>
-                    </div>
+                        <div class="input-group">
+                          <span class="input-group-text">$</span>
+                          <input type="number" class="form-control" id="precio" name="precio" [(ngModel)]="pago.total" #precio="ngModel"
+                            disabled="" />
+                        </div>
+                      </div>
                     <div class="mb-3">
                         <label for="fechaPago" class="form-label">Fecha de Pago (*)</label>
-                        <input type="date" class="form-control" id="fechaPago" name="fechaPago"
-                            [(ngModel)]="pago.fecha" required #fechaPago="ngModel"/>
+                        <input type="date" class="form-control" id="fechaPago" name="fechaPago" [(ngModel)]="pago.fecha"
+                            required #fechaPago="ngModel" />
                     </div>
                     <div *ngIf="(fechaPago.invalid && (fechaPago.dirty || fechaPago.touched))"
                         class="alert alert-danger">
@@ -56,7 +59,8 @@
                             <option value="qr">QR</option>
                         </select>
                     </div>
-                    <div *ngIf="(medioPago.invalid && (medioPago.dirty || medioPago.touched))" class="alert alert-danger">
+                    <div *ngIf="(medioPago.invalid && (medioPago.dirty || medioPago.touched))"
+                        class="alert alert-danger">
                         <div *ngIf="medioPago.errors?.['required']">
                             Medio de Pago es requerido.
                         </div>
@@ -64,9 +68,13 @@
 
                     <br>
 
-                    <button [disabled]="!pagoForm.form.valid" class="btn btn-primary" (click)="pagarPlan()">Registrar</button>
+                    <button [disabled]="!pagoForm.form.valid" class="btn btn-primary"
+                        (click)="pagarPlan()">Registrar</button>
 
                 </form>
+            </div>
+            <div class="col-6 d-none d-lg-block image-container">
+                <img src="../../../assets/images/ketbell.png" alt="">
             </div>
         </div>
     </div>
@@ -75,28 +83,26 @@
 <div class="container">
     <p class="fs-3">TOTAL DE PAGOS</p>
     <table class="table table-striped">
-        <table class="table">
-            <thead>
-                <tr>
-                    <th scope="col">#</th>
-                    <th scope="col">Fecha</th>
-                    <th scope="col">Medio de Pago</th>
-                    <th scope="col">Total</th>
-                    <th scope="col">Plan</th>
-                    <th scope="col">Alumno</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr *ngFor="let p of pagos">
-                    <th scope="row">{{p._id}}</th>
-                    <td>{{p.fecha | date:'dd/MM/yyyy'}}</td>
-                    <td>{{p.medioPago}}</td>
-                    <td>{{"$ " + p.total}}</td>
-                    <td>{{p.plan.nombre }}</td>
-                    <td>{{p.alumno.apellidos + ", " + p.alumno.nombres}}</td>
-                </tr>
-        
-            </tbody>
-        </table>
+        <thead>
+            <tr>
+                <th scope="col" class="d-none d-md-table-cell">#</th>
+                <th scope="col">Fecha de Pago</th>
+                <th scope="col" class="d-none d-md-table-cell">Medio de Pago</th>
+                <th scope="col">Total</th>
+                <th scope="col">Plan</th>
+                <th scope="col">Alumno</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let p of pagos, let i = index">
+                <th scope="row" class="d-none d-md-table-cell">{{i+1}}</th>
+                <td>{{p.fecha | date:'dd/MM/yyyy'}}</td>
+                <td class="d-none d-md-table-cell">{{p.medioPago | titlecase}}</td>
+                <td>{{"$ " + p.total}}</td>
+                <td>{{p.plan.nombre }}</td>
+                <td>{{p.alumno.apellidos + ", " + p.alumno.nombres}}</td>
+            </tr>
+
+        </tbody>
     </table>
 </div>

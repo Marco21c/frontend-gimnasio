@@ -8,16 +8,16 @@
                 <tr>
                     <th scope="col">#</th>
                     <th scope="col">Fecha</th>
-                    <th scope="col">Medio de Pago</th>
+                    <th scope="col" class="d-none d-sm-table-cell">Medio de Pago</th>
                     <th scope="col">Total</th>
                     <th scope="col">Insumos</th>
                 </tr>
             </thead>
             <tbody>
-                <tr *ngFor="let p of pagos">
-                    <th scope="row">{{p._id}}</th>
+                <tr *ngFor="let p of pagos; let i = index">
+                    <th scope="row">{{i+1}}</th>
                     <td>{{p.fecha | date:'dd/MM/yyyy'}}</td>
-                    <td>{{p.medioPago}}</td>
+                    <td class="d-none d-sm-table-cell">{{p.medioPago}}</td>
                     <td>{{"$ " + p.total}}</td>
                     <td>
                         <ul>

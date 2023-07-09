@@ -67,7 +67,14 @@ export class PagoComponent implements OnInit {
       result => {
         console.log(result);
         if (this.pago.medioPago == "efectivo" || this.pago.medioPago == "transferencia") {
-          alert("TODO: crear factura")
+          this.pagoService.enviarFacturaPago(result.idPago).subscribe(
+            result => {
+              console.log(result);
+            },
+            error => {
+              console.log(error);
+            }
+          );
           location.reload();
         } else {
           this.pagoService.checkout(this.pago).subscribe(

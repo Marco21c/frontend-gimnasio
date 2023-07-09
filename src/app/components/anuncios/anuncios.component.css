@@ -1,9 +1,9 @@
 textarea{
-    min-width: 40rem;
+    width: 90%;
     max-height: 8rem;
 }
 #img{
-    min-width: 40rem;
+    width: 90%;
 }
 .vistaprevia{
     max-width: 40rem;

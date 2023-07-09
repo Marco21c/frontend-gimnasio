@@ -18,7 +18,7 @@
     margin-bottom: 0.5rem;
 }
 
-svg {
+#bin {
     position: absolute;
     right: 0.5rem;
     top: 0.5rem;
@@ -33,4 +33,9 @@ svg {
 img{
     max-height: 17rem;
     object-fit: contain;
+}
+.imgcontainer svg{
+    position: absolute;
+    right: 0.8rem;
+    top: 0.8rem;
 }

@@ -24,6 +24,13 @@ import { InsumosFormComponent } from './components/insumos-form/insumos-form.com
 import { PagoComponent } from './components/pago/pago.component';
 import { GenerarRutinaComponent } from './components/generar-rutina/generar-rutina.component';
 import { InsumosVentasComponent } from './components/insumos-ventas/insumos-ventas.component';
+import { EstadisticasComponent } from './components/estadisticas/estadisticas.component';
+import { EstadisticasPagoComponent } from './components/estadisticas-pago/estadisticas-pago.component';
+import { EstadisticasIngresoComponent } from './components/estadisticas-ingreso/estadisticas-ingreso.component';
+import { EstadisticasAsistenciaComponent } from './components/estadisticas-asistencia/estadisticas-asistencia.component';
+import { EstadisticasCuotaComponent } from './components/estadisticas-cuota/estadisticas-cuota.component';
+import { EstadisticasInsumoComponent } from './components/estadisticas-insumo/estadisticas-insumo.component';
+import { FacturaComponent } from './components/factura/factura.component';
 
 @NgModule({
   declarations: [
@@ -44,7 +51,14 @@ import { InsumosVentasComponent } from './components/insumos-ventas/insumos-vent
     InsumosFormComponent,
     PagoComponent,
     GenerarRutinaComponent,
-    InsumosVentasComponent
+    InsumosVentasComponent,
+    EstadisticasComponent,
+    EstadisticasPagoComponent,
+    EstadisticasIngresoComponent,
+    EstadisticasAsistenciaComponent,
+    EstadisticasCuotaComponent,
+    EstadisticasInsumoComponent,
+    FacturaComponent
   ],
   imports: [
     BrowserModule,
