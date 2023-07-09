@@ -10,6 +10,7 @@ import {Router} from "@angular/router";
 })
 export class AlumnoFormModificarComponent implements OnInit {
   alumno!: Alumno;
+  errorMessage!:string;
 
   constructor(private alumnoService: AlumnoService, private router: Router) {
     this.alumno = new Alumno();
@@ -34,18 +35,18 @@ export class AlumnoFormModificarComponent implements OnInit {
     this.alumnoService.modificarAlumno(this.alumno).subscribe({
       next: result => {
         console.log(result);
-      }, error: err => {
-        alert(err.msg);
+        this.router.navigate(['alumno-perfil']);
+      },
+      error: error => {
+        console.log(error.error.msg);
+        this.errorMessage = error.error.msg;
       }
     });
-
-    this.router.navigate(['alumno-perfil']);
   }
 
   getFormattedDate(date: string) {
     if (date) {
-      const formattedDate = new Date(date).toISOString().substring(0, 10);
-      return formattedDate;
+      return new Date(date).toISOString().substring(0, 10);
     }
     return '';
   }
