@@ -4,7 +4,7 @@
         <p class="fs-3">FACEBOOK</p>
         <a class="urlface" href="https://www.facebook.com/profile.php?id=100094572633926" target="_blank">Página de facebook</a>
         <div class="row" style="margin-top: 2rem;">
-            <div class="col-6">
+            <div class="col-sm-12 col-md-8 col-lg-6">
                 <nav>
                     <div class="nav nav-tabs" id="nav-tab" role="tablist">
                         <button class="nav-link active" id="nav-home-tab" data-bs-toggle="tab"
@@ -75,20 +75,20 @@
             <table class="table table-striped">
                 <thead>
                   <tr>
-                    <th scope="col">#</th>
-                    <th scope="col">Id</th>
+                    <th scope="col" class="d-none d-md-table-cell">#</th>
                     <th scope="col">Fecha de Creación</th>
-                    <th scope="col">Mensaje</th>
-                    <th scope="col">Story</th>
+                    <th scope="col" class="d-none d-sm-table-cell">Mensaje</th>
+                    <th scope="col" class="d-none d-sm-table-cell">Story</th>
+                    <th scope="col" class="d-sm-none">Mensaje o Story</th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr *ngFor="let a of anuncios; let i = index">
-                    <th scope="row">{{i + 1}}</th>
-                    <td>{{a.id}}</td>
+                    <th scope="row" class="d-none d-md-table-cell">{{i + 1}}</th>
                     <td>{{a.created_time | date:'dd/MM/yyyy HH:mm'}}</td>
-                    <td>{{a.message}}</td>
-                    <td>{{a.story}}</td>
+                    <td class="d-none d-sm-table-cell">{{a.message}}</td>
+                    <td class="d-none d-sm-table-cell">{{a.story}}</td>
+                    <td class="d-sm-none">{{a.message || a.story}}</td>
                   </tr>
                 </tbody>
               </table>

@@ -24,6 +24,13 @@ import { InsumosFormComponent } from './components/insumos-form/insumos-form.com
 import { PagoComponent } from './components/pago/pago.component';
 import { GenerarRutinaComponent } from './components/generar-rutina/generar-rutina.component';
 import { InsumosVentasComponent } from './components/insumos-ventas/insumos-ventas.component';
+import { EstadisticasComponent } from './components/estadisticas/estadisticas.component';
+import { EstadisticasPagoComponent } from './components/estadisticas-pago/estadisticas-pago.component';
+import { EstadisticasIngresoComponent } from './components/estadisticas-ingreso/estadisticas-ingreso.component';
+import { EstadisticasAsistenciaComponent } from './components/estadisticas-asistencia/estadisticas-asistencia.component';
+import { EstadisticasCuotaComponent } from './components/estadisticas-cuota/estadisticas-cuota.component';
+import { EstadisticasInsumoComponent } from './components/estadisticas-insumo/estadisticas-insumo.component';
+import { FacturaComponent } from './components/factura/factura.component';
 import { AlumnoHomeComponent } from './components/alumno/alumno-home/alumno-home.component';
 import { AlumnoAsistenciasComponent } from './components/alumno/alumno-asistencias/alumno-asistencias.component';
 import { AlumnoRutinasComponent } from './components/alumno/alumno-rutinas/alumno-rutinas.component';
@@ -50,6 +57,13 @@ import { AlumnoFormModificarComponent } from './components/alumno/alumno-form-mo
     PagoComponent,
     GenerarRutinaComponent,
     InsumosVentasComponent,
+    EstadisticasComponent,
+    EstadisticasPagoComponent,
+    EstadisticasIngresoComponent,
+    EstadisticasAsistenciaComponent,
+    EstadisticasCuotaComponent,
+    EstadisticasInsumoComponent,
+    FacturaComponent,
     AlumnoHomeComponent,
     AlumnoAsistenciasComponent,
     AlumnoRutinasComponent,
