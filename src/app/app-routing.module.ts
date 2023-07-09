@@ -1,6 +1,6 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
-import { HomeComponent } from './components/home/home.component';
+import { HomeComponent } from './components/common/home/home.component';
 import { LoginComponent } from './components/login/login.component';
 import { PlanComponent } from './components/plan/plan.component';
 import { ContactoComponent } from './components/contacto/contacto.component';
@@ -20,6 +20,12 @@ import { EstadisticasAsistenciaComponent } from './components/estadisticas-asist
 import { EstadisticasCuotaComponent } from './components/estadisticas-cuota/estadisticas-cuota.component';
 import { EstadisticasInsumoComponent } from './components/estadisticas-insumo/estadisticas-insumo.component';
 import { FacturaComponent } from './components/factura/factura.component';
+import {AlumnoHomeComponent} from "./components/alumno/alumno-home/alumno-home.component";
+import {AlumnoAsistenciasComponent} from "./components/alumno/alumno-asistencias/alumno-asistencias.component";
+import {AlumnoRutinasComponent} from "./components/alumno/alumno-rutinas/alumno-rutinas.component";
+import {AlumnoPagoCuotasComponent} from "./components/alumno/alumno-pago-cuotas/alumno-pago-cuotas.component";
+import { GenerarRutinaComponent } from './components/generar-rutina/generar-rutina.component';
+import {AlumnoFormModificarComponent} from "./components/alumno/alumno-form-modificar/alumno-form-modificar.component";
 
 const routes: Routes = [
   {path: 'home', component: HomeComponent},
@@ -42,6 +48,12 @@ const routes: Routes = [
   {path: 'estadisticas-asistencia', component: EstadisticasAsistenciaComponent},
   {path: 'estadisticas-cuota', component: EstadisticasCuotaComponent},
   {path: 'estadisticas-insumo', component: EstadisticasInsumoComponent},
+  {path: 'alumno-perfil', component: AlumnoHomeComponent},
+  {path: 'alumno-perfil-editar', component: AlumnoFormModificarComponent},
+  {path: 'alumno-asistencias', component: AlumnoAsistenciasComponent},
+  {path: 'alumno-rutinas', component: AlumnoRutinasComponent},
+  {path: 'alumno-pagos', component: AlumnoPagoCuotasComponent},
+  {path: 'generar-rutina', component: GenerarRutinaComponent},
   {path: '**', component: HomeComponent}
 ];
 

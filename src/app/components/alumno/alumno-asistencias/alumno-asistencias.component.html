@@ -1,0 +1,66 @@
+<div class="container">
+  <h1 class="text-center mb-4">Asistencia en el Gimnasio</h1>
+  <h1 class="text-start mb-4">Información</h1>
+  <div class="btn-group d-flex flex-column mb-3">
+    <p class="total-rutinas">Asististe a {{rutinasAsistidas}} rutina de las {{rutinasAsignadas}} que te fueron asignadas!</p>
+  </div>
+
+  <button type="button" class="btn btn-primary" (click)="mostrarFiltros()">
+    Agregar Filtro
+  </button>
+
+  <div class="row row-cols-3" *ngIf="mostrarFiltrosFlag">
+    <div class="col">
+      <h2 class="text">Filtrar por el día</h2>
+      <button type="button" class="btn btn-primary">Todos</button>
+      <button type="button" class="btn btn-outline-primary">Lunes</button>
+      <button type="button" class="btn btn-outline-primary">Martes</button>
+      <button type="button" class="btn btn-outline-primary">Miércoles</button>
+      <button type="button" class="btn btn-outline-primary">Jueves</button>
+      <button type="button" class="btn btn-outline-primary">Viernes</button>
+      <button type="button" class="btn btn-outline-primary">Sábado</button>
+      <button type="button" class="btn btn-outline-primary">Domingo</button>
+    </div>
+    <div class="col">
+      <h2 class="text">Filtrar por el mes</h2>
+      <button type="button" class="btn btn-primary">Todos</button>
+      <button type="button" class="btn btn-outline-primary">Enero</button>
+      <button type="button" class="btn btn-outline-primary">Febrero</button>
+      <button type="button" class="btn btn-outline-primary">Marzo</button>
+      <button type="button" class="btn btn-outline-primary">Abril</button>
+      <button type="button" class="btn btn-outline-primary">Mayo</button>
+      <button type="button" class="btn btn-outline-primary">Junio</button>
+      <button type="button" class="btn btn-outline-primary">Julio</button>
+      <button type="button" class="btn btn-outline-primary">Agosto</button>
+      <button type="button" class="btn btn-outline-primary">Septiembre</button>
+      <button type="button" class="btn btn-outline-primary">Octubre</button>
+      <button type="button" class="btn btn-outline-primary">Noviembre</button>
+      <button type="button" class="btn btn-outline-primary">Diciembre</button>
+    </div>
+  </div>
+
+
+  <div class="table-responsive">
+    <table class="table table-striped table-hover">
+      <thead>
+      <tr>
+        <th scope="col">Fecha</th>
+        <th scope="col">Hora de entrada</th>
+        <th scope="col">Rutina realizada</th>
+        <th scope="col">Entrenamiento realizado</th>
+        <th scope="col">Entrenador a cargo</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr *ngFor="let asistencia of rutinas">
+        <td>{{ asistencia.fechaCreacion | date: 'dd/MM/yyyy' }}</td>
+        <td>{{ asistencia.fechaCreacion | date: 'hh:mm:ss a' }}</td>
+        <td>{{ asistencia.nombre }}</td>
+        <td>{{ asistencia.tipoEntrenamiento }}</td>
+        <td>{{ asistencia.entrenador.nombres }} {{ asistencia.entrenador.apellidos }}</td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>

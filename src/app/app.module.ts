@@ -3,9 +3,9 @@ import { BrowserModule } from '@angular/platform-browser';
 
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
-import { HeaderComponent } from './components/header/header.component';
-import { FooterComponent } from './components/footer/footer.component';
-import { HomeComponent } from './components/home/home.component';
+import { HeaderComponent } from './components/common/header/header.component';
+import { FooterComponent } from './components/common/footer/footer.component';
+import { HomeComponent } from './components/common/home/home.component';
 import { LoginService } from './services/login/login.service';
 import { FormsModule } from '@angular/forms';
 import { LoginComponent } from './components/login/login.component';
@@ -31,6 +31,11 @@ import { EstadisticasAsistenciaComponent } from './components/estadisticas-asist
 import { EstadisticasCuotaComponent } from './components/estadisticas-cuota/estadisticas-cuota.component';
 import { EstadisticasInsumoComponent } from './components/estadisticas-insumo/estadisticas-insumo.component';
 import { FacturaComponent } from './components/factura/factura.component';
+import { AlumnoHomeComponent } from './components/alumno/alumno-home/alumno-home.component';
+import { AlumnoAsistenciasComponent } from './components/alumno/alumno-asistencias/alumno-asistencias.component';
+import { AlumnoRutinasComponent } from './components/alumno/alumno-rutinas/alumno-rutinas.component';
+import { AlumnoPagoCuotasComponent } from './components/alumno/alumno-pago-cuotas/alumno-pago-cuotas.component';
+import { AlumnoFormModificarComponent } from './components/alumno/alumno-form-modificar/alumno-form-modificar.component';
 
 @NgModule({
   declarations: [
@@ -58,7 +63,12 @@ import { FacturaComponent } from './components/factura/factura.component';
     EstadisticasAsistenciaComponent,
     EstadisticasCuotaComponent,
     EstadisticasInsumoComponent,
-    FacturaComponent
+    FacturaComponent,
+    AlumnoHomeComponent,
+    AlumnoAsistenciasComponent,
+    AlumnoRutinasComponent,
+    AlumnoPagoCuotasComponent,
+    AlumnoFormModificarComponent
   ],
   imports: [
     BrowserModule,
