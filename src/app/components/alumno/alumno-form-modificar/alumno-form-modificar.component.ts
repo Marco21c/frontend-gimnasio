@@ -2,6 +2,7 @@ import {Component, OnInit} from '@angular/core';
 import {Alumno} from "../../../models/alumno/alumno";
 import {AlumnoService} from "../../../services/alumno/alumno.service";
 import {Router} from "@angular/router";
+import {FormBuilder, FormControl, FormGroup, Validators} from "@angular/forms";
 
 @Component({
   selector: 'app-alumno-form-modificar',
@@ -11,9 +12,17 @@ import {Router} from "@angular/router";
 export class AlumnoFormModificarComponent implements OnInit {
   alumno!: Alumno;
   errorMessage!:string;
+  alumnoForm: FormGroup;
 
-  constructor(private alumnoService: AlumnoService, private router: Router) {
+  constructor(private alumnoService: AlumnoService,
+              private router: Router,
+              private formBuilder:FormBuilder) {
     this.alumno = new Alumno();
+    this.alumnoForm = this.formBuilder.group({
+          nombre  : new FormControl('', [Validators.required, Validators.minLength(3)]),
+          apellido: new FormControl('', [Validators.required, Validators.minLength(3)]),
+          dni: new FormControl('', [Validators.required, Validators.minLength(7)]),
+      });
   }
 
   ngOnInit(): void {

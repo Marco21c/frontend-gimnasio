@@ -7,7 +7,7 @@ import { HeaderComponent } from './components/common/header/header.component';
 import { FooterComponent } from './components/common/footer/footer.component';
 import { HomeComponent } from './components/common/home/home.component';
 import { LoginService } from './services/login/login.service';
-import { FormsModule } from '@angular/forms';
+import {FormsModule, ReactiveFormsModule} from '@angular/forms';
 import { LoginComponent } from './components/login/login.component';
 import { HTTP_INTERCEPTORS, HttpClientModule } from '@angular/common/http';
 import { PlanComponent } from './components/plan/plan.component';
@@ -36,6 +36,10 @@ import { AlumnoAsistenciasComponent } from './components/alumno/alumno-asistenci
 import { AlumnoRutinasComponent } from './components/alumno/alumno-rutinas/alumno-rutinas.component';
 import { AlumnoPagoCuotasComponent } from './components/alumno/alumno-pago-cuotas/alumno-pago-cuotas.component';
 import { AlumnoFormModificarComponent } from './components/alumno/alumno-form-modificar/alumno-form-modificar.component';
+import { ValidacionCaracteresDirective } from './directivas/validacion-caracteres.directive';
+import { ValidacionNumerosDirective } from './directivas/validacion-numeros.directive';
+import { ValidacionFechaNacimientoDirective } from './directivas/validacion-fecha-nacimiento.directive';
+import { ValidacionUrlDirective } from './directivas/validacion-url.directive';
 
 @NgModule({
   declarations: [
@@ -68,13 +72,18 @@ import { AlumnoFormModificarComponent } from './components/alumno/alumno-form-mo
     AlumnoAsistenciasComponent,
     AlumnoRutinasComponent,
     AlumnoPagoCuotasComponent,
-    AlumnoFormModificarComponent
+    AlumnoFormModificarComponent,
+    ValidacionCaracteresDirective,
+    ValidacionNumerosDirective,
+    ValidacionFechaNacimientoDirective,
+    ValidacionUrlDirective
   ],
   imports: [
     BrowserModule,
     AppRoutingModule,
     FormsModule,
-    HttpClientModule
+    HttpClientModule,
+    ReactiveFormsModule
   ],
   providers: [LoginService,
     {
