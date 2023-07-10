@@ -69,11 +69,16 @@ export class PagoService {
     console.log(body);
     return this._http.get(this.urlBase + "/fecha/"+fechaDesde+"/"+fechaHasta, { headers: headers });
   }
-  public getCuotasFiltro(fechaDesde: string, fechaHasta: string) {
+  public getCuotasFiltro(fechaDesde: string, fechaHasta:string) {
     const headers = new HttpHeaders().set('Content-Type', 'application/json');
     const params = new HttpParams()
       .set('desde', fechaDesde)
-      .set('hasta', fechaHasta);
+      .set('hasta', fechaHasta)
+
     return this._http.get(this.urlBase + "/plan/filtros", { headers: headers, params: params });
+  }
+  public getPlanesActivos(): Observable<any> {
+    const headers = new HttpHeaders().set('Content-Type', 'application/json');
+    return this._http.get(this.urlBase + "/plan/activo/alumno" ,  { headers: headers });
   }
 }

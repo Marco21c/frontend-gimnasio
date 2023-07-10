@@ -28,7 +28,6 @@ export class EstadisticasPagoComponent implements OnInit {
   ngOnInit(): void {
     this.cargarPagos();
     google.charts.load('current', { 'packages': ['corechart'] });
-    console.log("cargando")
     google.charts.setOnLoadCallback(this.drawChart.bind(this));
   }
 
@@ -112,8 +111,5 @@ export class EstadisticasPagoComponent implements OnInit {
     const montoTotal = this.pagos.reduce((acumulador, pago) => acumulador + pago.total, 0);
     const montoPromedio = montoTotal / this.pagos.length;
     return montoPromedio;
-  }
-  prueba() {
-
   }
 }
