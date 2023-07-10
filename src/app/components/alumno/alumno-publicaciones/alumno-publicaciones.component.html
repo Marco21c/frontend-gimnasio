@@ -1,1 +1,18 @@
-<p>alumno-publicaciones works!</p>
+<div class="container p-3">
+<form class="d-flex" role="search">
+    <input class="form-control me-2 p-3" type="text" placeholder="¿Que estas pensando? ..." aria-label="Search" name="publicacion" [(ngModel)]="publicacion.descripcion">
+    <input class="form-control me-2 p-3" type="text" placeholder="Ingrese foto" aria-label="Search" name="img" [(ngModel)]="publicacion.imagen">
+    <button class="btn btn-outline-primary" type="submit" (click)="agregarPublicacion()">Publicar</button>
+</form>
+<h4 class="text-end mb-4 mt-4">Total de publicaciones: {{totalPublicaciones}} </h4>
+</div>
+
+<div class="row m-0">
+  <div class="card text-bg-dark col-5 mb-3 m-1" style="max-width: 20rem;" *ngFor="let publicacion of publicaciones">
+    <img src="{{publicacion.imagen}}" class="card-img-top" alt="">  <div class="card-body">
+      <p class="card-text">{{publicacion.fecha}}</p>
+
+      <h5 class="card-title">{{publicacion.descripcion}}</h5>
+    </div>
+  </div>
+  </div>

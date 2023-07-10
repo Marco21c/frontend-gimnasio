@@ -22,5 +22,31 @@
     <div class="col-md-1 col-12 d-flex align-items-center">
       <button class="btn btn-warning btn-lg editar-datos mb-3" (click)="editarDatosPersonales()">Editar Datos Personales</button>
     </div>
+    <div class="col-md-6 col-12 d-flex align-items-center">
+    <button class="btn btn-outline-dark m-2" type="submit" (click)="publicar()">Publicaciones</button>
+    <!-- Button trigger modal -->
+<button type="button" class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#exampleModal">
+  Control de peso
+</button>
+
+<!-- Modal -->
+<div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h1 class="modal-title fs-5" id="exampleModalLabel">Control de peso</h1>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+      <h5>Peso inicial: {{alumno.pesoInicial}} </h5>
+      <h5>Peso actual: {{alumno.pesoActual}}</h5>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Aceptar</button>
+      </div>
+    </div>
+  </div>
+</div>
+  </div>
   </div>
 </div>
