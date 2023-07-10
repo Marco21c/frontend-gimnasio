@@ -63,4 +63,10 @@ export class PagoService {
     const headers = new HttpHeaders().set('Content-Type', 'application/json');
     return this._http.post("http://localhost:3000/api/admin/pago/" + idPago, { headers: headers });
   }
+  public getPagosFecha(fechaDesde: string, fechaHasta: string): Observable<any> {
+    const headers = new HttpHeaders().set('Content-Type', 'application/json');
+    const body = { fechaDesde: fechaDesde, fechaHasta: fechaHasta };
+    console.log(body);
+    return this._http.get(this.urlBase + "/fecha/"+fechaDesde+"/"+fechaHasta, { headers: headers });
+  }
 }
