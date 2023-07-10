@@ -1,4 +1,4 @@
-import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { Pago } from 'src/app/models/pago/pago';
@@ -68,5 +68,12 @@ export class PagoService {
     const body = { fechaDesde: fechaDesde, fechaHasta: fechaHasta };
     console.log(body);
     return this._http.get(this.urlBase + "/fecha/"+fechaDesde+"/"+fechaHasta, { headers: headers });
+  }
+  public getCuotasFiltro(fechaDesde: string, fechaHasta: string) {
+    const headers = new HttpHeaders().set('Content-Type', 'application/json');
+    const params = new HttpParams()
+      .set('desde', fechaDesde)
+      .set('hasta', fechaHasta);
+    return this._http.get(this.urlBase + "/plan/filtros", { headers: headers, params: params });
   }
 }

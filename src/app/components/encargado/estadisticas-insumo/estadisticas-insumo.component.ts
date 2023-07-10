@@ -10,7 +10,11 @@ import { PagoService } from 'src/app/services/pago/pago.service';
 })
 export class EstadisticasInsumoComponent implements OnInit {
 
-  pagosInsumos:Array<Pago> = new Array<Pago>();
+  pagosInsumos: Array<Pago> = new Array<Pago>();
+  fechaDesde!: string;
+  fechaHasta!: string;
+  fechaHoy!: string;
+ 
   constructor(private router: Router, private pagoService: PagoService) { }
 
   ngOnInit(): void {
@@ -20,26 +24,25 @@ export class EstadisticasInsumoComponent implements OnInit {
     this.pagoService.getPagosFiltro("insumo").subscribe(
       result => {
         this.pagosInsumos = result;
-        console.log(this.pagosInsumos);
       },
       error => {
         console.log(error);
       }
     );
   }
-  irPagos(){
-    this.router.navigate(["estadisticas-pago"]);
+  limpiarFiltros() {
+    this.fechaDesde = "";
+    this.fechaHasta = "";
+    this.cargarPagos();
   }
-  irIngresos(){
-    this.router.navigate(["estadisticas-ingreso"]);
-  }
-  irAsistencias(){
-    this.router.navigate(["estadisticas-asistencia"]);
-  }
-  irCuotas(){
-    this.router.navigate(["estadisticas-cuota"]);
-  }
-  irInsumos(){
-    this.router.navigate(["estadisticas-insumo"]);
+  filtrar() {
+    this.pagoService.getCuotasFiltro(this.fechaDesde, this.fechaHasta).subscribe(
+      (result:any) => {
+        this.pagosInsumos = result;
+      },
+      error => {
+        console.log(error);
+      }
+    );
   }
 }

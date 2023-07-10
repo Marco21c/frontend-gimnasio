@@ -80,83 +80,84 @@
             </a>
           </li>
         </ul>
-
-
       </div>
     </div>
     <div class="col-11 contenido">
       <div class="container">
         <p class="fs-3">TOTAL DE PAGOS</p>
-
         <div>
           <hr>
           <h6>Filtros</h6>
           <form action="">
             <div class="row">
-              <div class="col-sm-4 col-md-3">
+              <div class="col-sm-4 col-md-5">
                 <div class="mb-3">
                   <label for="fechadesde" class="form-label">Fecha desde</label>
-                  <input type="date" class="form-control" id="fechadesde" name="fechadesde" 
-                  [(ngModel)]="fechaDesde" max="{{ fechaHoy }}"/>
+                  <input type="date" class="form-control" id="fechadesde" name="fechadesde" [(ngModel)]="fechaDesde"
+                    max="{{ fechaHoy }}" />
                 </div>
               </div>
-              <div class="col-sm-4 col-sm-6">
+              <div class="col-sm-4 col-md-5">
                 <div class="mb-3">
                   <label for="fechahasta" class="form-label">Fecha hasta</label>
-                  <input type="date" class="form-control" id="fechahasta" name="fechahasta" 
-                  [(ngModel)]="fechaHasta" max="{{ fechaHoy }}" />
+                  <input type="date" class="form-control" id="fechahasta" name="fechahasta" [(ngModel)]="fechaHasta"
+                    max="{{ fechaHoy }}" />
                 </div>
               </div>
             </div>
           </form>
-          <button type="button" class="btn btn-primary" (click)="filtrarPorFecha()" [disabled]="!fechaDesde || !fechaHasta">Filtrar</button>
+          <button type="button" class="btn btn-primary" (click)="filtrarPorFecha()"
+            [disabled]="!fechaDesde || !fechaHasta">Filtrar</button>
           <button type="button" class="btn btn-primary" (click)="limpiarFiltros()">Borrar</button>
           <hr>
         </div>
 
         <strong class="d-none d-sm-block"> Cantidad Total: {{pagos.length}}</strong>
-          <div class="table-container d-none d-sm-block">
-            <table class="table table-striped">
-              <thead>
-                <tr>
-                  <th scope="col">#</th>
-                  <th scope="col">Fecha</th>
-                  <th scope="col">Tipo</th>
-                  <th scope="col">Medio de Pago</th>
-                  <th scope="col">Total</th>
-                  <th scope="col" class="d-none d-md-table-cell">Plan</th>
-                  <th scope="col" class="d-none d-md-table-cell">Alumno</th>
-                  <th scope="col" class="d-none d-md-table-cell">Insumos</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr *ngFor="let p of pagos, let i = index">
-                  <th scope="row">{{i + 1}}</th>
-                  <td>{{p.fecha}}</td>
-                  <td>{{p.plan != null ? "Plan":"Insumo"}}</td>
-                  <td>{{p.medioPago}}</td>
-                  <td>{{"$ " + p.total}}</td>
-                  <td class="d-none d-md-table-cell">{{p.plan != null ? p.plan.nombre : ""}}</td>
-                  <td class="d-none d-md-table-cell">{{p.alumno != null ? p.alumno.apellidos + ", " + p.alumno.nombres : ""}}</td>
-                  <td class="d-none d-md-table-cell">
-                    <ul>
-                      <li *ngFor="let i of p.insumos">{{i.nombre}}</li>
-                    </ul>
-                  </td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-          <p class="fs-3">Cantidad de pagos: {{ pagos.length }}</p>
-          <p class="fs-3">Total recaudado: $ {{ calcularTotalRecaudado() }}</p>
-          <p class="fs-3">Distribucion de pagos: 
-            <li *ngFor="let p of calcularDistribucion()">
-              {{p.tipo +": "+ p.cantidad}}
-            </li>
-          </p>
-          <p class="fs-3">Monto promedio de pagos: $  {{calcularPromedio()}}</p>
+        <div class="table-container d-none d-sm-block">
+          <table class="table table-striped">
+            <thead>
+              <tr>
+                <th scope="col">#</th>
+                <th scope="col">Fecha</th>
+                <th scope="col">Tipo</th>
+                <th scope="col">Medio de Pago</th>
+                <th scope="col">Total</th>
+                <th scope="col" class="d-none d-md-table-cell">Plan</th>
+                <th scope="col" class="d-none d-md-table-cell">Alumno</th>
+                <th scope="col" class="d-none d-md-table-cell">Insumos</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let p of pagos, let i = index">
+                <th scope="row">{{i + 1}}</th>
+                <td>{{p.fecha}}</td>
+                <td>{{p.plan != null ? "Plan":"Insumo"}}</td>
+                <td>{{p.medioPago}}</td>
+                <td>{{"$ " + p.total}}</td>
+                <td class="d-none d-md-table-cell">{{p.plan != null ? p.plan.nombre : ""}}</td>
+                <td class="d-none d-md-table-cell">{{p.alumno != null ? p.alumno.apellidos + ", " + p.alumno.nombres :
+                  ""}}</td>
+                <td class="d-none d-md-table-cell">
+                  <ul>
+                    <li *ngFor="let i of p.insumos">{{i.nombre}}</li>
+                  </ul>
+                </td>
+              </tr>
+            </tbody>
+          </table>
         </div>
+        <br>
+        <hr>
+        <p style="font-size: 1.2rem;"> Cantidad de pagos: <strong> {{ pagos.length }}</strong></p>
+        <p style="font-size: 1.2rem;"> Total recaudado: <strong> $ {{ calcularTotalRecaudado() }}</strong></p>
+        <p style="font-size: 1.2rem;"> Monto promedio de pagos: <strong> $ {{calcularPromedio() | number: '2.2-2'}}</strong></p>
+        <p style="font-size: 1.2rem;">Distribucion de pagos:</p>
+        <div class="col-sm-12 col-md-6 - col-lg-4">
+          <div id="chart_div"></div>
+        </div>
+
 
       </div>
     </div>
   </div>
+</div>
