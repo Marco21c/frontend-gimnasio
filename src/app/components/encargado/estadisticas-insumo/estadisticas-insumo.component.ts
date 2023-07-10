@@ -36,13 +36,6 @@ export class EstadisticasInsumoComponent implements OnInit {
     this.cargarPagos();
   }
   filtrar() {
-    this.pagoService.getCuotasFiltro(this.fechaDesde, this.fechaHasta).subscribe(
-      (result:any) => {
-        this.pagosInsumos = result;
-      },
-      error => {
-        console.log(error);
-      }
-    );
+
   }
 }

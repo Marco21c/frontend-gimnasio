@@ -61,8 +61,8 @@ export class RegistroAlumnosFormComponent implements OnInit {
               console.log(error);
             }
           );
-          this.router.navigate(["registroAlumnos"]);
         }
+        this.router.navigate(["registroAlumnos"]);
       },
       error => {
         console.log(error);

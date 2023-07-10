@@ -96,16 +96,21 @@
                 <div class="mb-3">
                   <label for="fechadesde" class="form-label">Fecha desde</label>
                   <input type="date" class="form-control" id="fechadesde" name="fechadesde" [(ngModel)]="fechaDesde"
-                    max="{{ fechaHoy }}" />
+                    max="{{ fechaHoy }}" [disabled]="activos" />
                 </div>
               </div>
               <div class="col-sm-4 col-md-5">
                 <div class="mb-3">
                   <label for="fechahasta" class="form-label">Fecha hasta</label>
                   <input type="date" class="form-control" id="fechahasta" name="fechahasta" [(ngModel)]="fechaHasta"
-                    max="{{ fechaHoy }}" />
+                    max="{{ fechaHoy }}" [disabled]="activos"/>
                 </div>
               </div>
+              <div class="mb-3 form-check" style="margin-left: 1rem;">
+                <input type="checkbox" class="form-check-input" id="activos" name="activos"
+                    [(ngModel)]="activos">
+                <label class="form-check-label" for="activos">Activos</label>
+            </div>
               <!--
               <div class="col-sm-4 col-md-5">
                 <div class="mb-3">
@@ -118,7 +123,7 @@
             </div>
           </form>
           <button type="button" class="btn btn-primary" (click)="filtrar()"
-            [disabled]="!fechaDesde || !fechaHasta">Filtrar</button>
+            [disabled]="(!fechaDesde || !fechaHasta) && !activos">Filtrar</button>
           <button type="button" class="btn btn-primary" (click)="limpiarFiltros()">Borrar</button>
           <hr>
         </div>
@@ -148,6 +153,18 @@
               </tr>
             </tbody>
           </table>
+        </div>
+        <br>
+        <hr>
+        <p style="font-size: 1.2rem;"> Cantidad de cuotas pagadas: <strong> {{ pagosPlanes.length }}</strong></p>
+        <p style="font-size: 1.2rem;"> Total recaudado: <strong> $ {{calcularTotalRecaudado()}}</strong></p>
+        <p style="font-size: 1.2rem;"> Monto promedio de cuotas: <strong> $ {{calcularPromedio() | number: '2.2-2'}}</strong></p>
+        <p style="font-size: 1.2rem;">Tipos de pago:</p>
+        <div class="col-sm-12 col-md-7">
+          <div id="chart_div"></div>
+        </div>
+        <div class="col-sm-12 col-md-10" >
+          <div id="chart_colums"></div>
         </div>
       </div>
     </div>
