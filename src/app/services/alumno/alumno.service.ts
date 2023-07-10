@@ -73,7 +73,12 @@ export class AlumnoService {
   public eliminarAlumno(id: string): Observable<any> {
     return this._http.delete("http://localhost:3000/api/admin/alumnos/" + id);
   }
-  public enviarCredenciales(id: string): Observable<any> {
-    return this._http.post("http://localhost:3000/api/admin/alumno/" + id, null);
+  public enviarCredenciales(id: string, pass: string): Observable<any> {
+    const headers = new HttpHeaders().set('Content-Type', 'application/json');
+    const body = { pass: pass };
+    return this._http.post("http://localhost:3000/api/admin/alumno/" + id, body, { headers: headers });
+  }
+  public verificarDni(dni:string): Observable<any> {
+    return this._http.get(this.urlBase + "/dni/" + dni);
   }
 }

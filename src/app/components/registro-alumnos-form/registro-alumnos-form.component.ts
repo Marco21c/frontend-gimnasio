@@ -18,7 +18,14 @@ export class RegistroAlumnosFormComponent implements OnInit {
   alumno: Alumno = new Alumno;
   action: String = "new";
   planes: Array<Plan> = new Array<Plan>();
-  enviarCred:boolean=false;
+  enviarCred: boolean = false;
+  mostrarCampos: boolean = false;
+  usuarioVerificado: boolean = false;
+  usuarioConError: boolean = false;
+  mostrarLoader!: boolean;
+  dniVerificado: boolean = false;
+  dniConError: boolean = false;
+
   constructor(private alumnoService: AlumnoService, private router: Router,
     private activatedRoute: ActivatedRoute, private planService: PlanService,
     private usuarioServicio: UserService) {
@@ -34,22 +41,28 @@ export class RegistroAlumnosFormComponent implements OnInit {
         this.cargarAlumno(params['id']);
       }
     });
+    console.log(this.alumno)
+  }
+
+  mostrarCamposOpt() {
+    this.mostrarCampos = !this.mostrarCampos;
   }
 
   public guardarAlumno() {
     this.usuarioServicio.createUserAlumno(mapAlumnoToDTO(this.alumno)).subscribe(
       (result: any) => {
-        console.log(result);
-        if(this.enviarCred)
-          this.alumnoService.enviarCredenciales(result.userId).subscribe(
-            result=>{
+        if (this.enviarCred) {
+          let pass = this.alumno.user.password;
+          this.alumnoService.enviarCredenciales(result.userId, pass).subscribe(
+            result => {
               alert("Credenciales enviadas");
             },
             error => {
               console.log(error);
             }
           );
-        this.router.navigate(["registroAlumnos"]);
+          this.router.navigate(["registroAlumnos"]);
+        }
       },
       error => {
         console.log(error);
@@ -75,7 +88,6 @@ export class RegistroAlumnosFormComponent implements OnInit {
   }
 
   modificarAlumno() {
-    console.log(this.alumno);
     this.alumnoService.modificarAlumno(this.alumno).subscribe(
       result => {
         console.log(result);
@@ -97,5 +109,40 @@ export class RegistroAlumnosFormComponent implements OnInit {
       }
     );
   }
+  verificarUser() {
+    if (this.alumno.user.username != null) {
+      this.mostrarLoader = true;
+      this.usuarioServicio.verificarUsuario(this.alumno.user.username).subscribe(
+        result => {
+          if (result.disponible)
+            this.usuarioVerificado = true;
+          else
+            this.usuarioConError = true;
+        },
+        error => {
+          console.log(error);
+        }
+      );
+      this.mostrarLoader = false;
+    }
 
+  }
+  verificarDni() {
+    if (this.alumno.dni != null && this.alumno.dni.length >= 8) {
+      this.mostrarLoader = true;
+      this.alumnoService.verificarDni(this.alumno.dni).subscribe(
+        result => {
+          if (result.disponible)
+            this.dniVerificado = true;
+          else
+            this.dniConError = true;
+        },
+        error => {
+          console.log(error);
+        }
+      );
+      this.mostrarLoader = false;
+    }
+
+  }
 }

@@ -13,6 +13,13 @@ import { InsumosComponent } from './components/insumos/insumos.component';
 import { InsumosFormComponent } from './components/insumos-form/insumos-form.component';
 import { PagoComponent } from './components/pago/pago.component';
 import { InsumosVentasComponent } from './components/insumos-ventas/insumos-ventas.component';
+import { EstadisticasComponent } from './components/encargado/estadisticas/estadisticas.component';
+import { EstadisticasPagoComponent } from './components/encargado/estadisticas-pago/estadisticas-pago.component';
+import { EstadisticasIngresoComponent } from './components/encargado/estadisticas-ingreso/estadisticas-ingreso.component';
+import { EstadisticasAsistenciaComponent } from './components/encargado/estadisticas-asistencia/estadisticas-asistencia.component';
+import { EstadisticasCuotaComponent } from './components/encargado/estadisticas-cuota/estadisticas-cuota.component';
+import { EstadisticasInsumoComponent } from './components/encargado/estadisticas-insumo/estadisticas-insumo.component';
+import { FacturaComponent } from './components/factura/factura.component';
 import {AlumnoHomeComponent} from "./components/alumno/alumno-home/alumno-home.component";
 import {AlumnoAsistenciasComponent} from "./components/alumno/alumno-asistencias/alumno-asistencias.component";
 import {AlumnoRutinasComponent} from "./components/alumno/alumno-rutinas/alumno-rutinas.component";
@@ -24,23 +31,28 @@ const routes: Routes = [
   {path: 'home', component: HomeComponent},
   {path: 'contacto', component: ContactoComponent},
   {path: 'instalaciones', component: InstalacionesComponent},
-  {path: 'login', component: LoginComponent},
-  {path: 'plan', component: PlanComponent},
-  {path: 'perfil', component: PerfilComponent},
-  {path: 'registroAlumnos', component: RegistroAlumnosComponent},
-  {path: 'registroAlumnos-Form/:id', component: RegistroAlumnosFormComponent},
-  {path: 'anuncios', component: AnunciosComponent},
-  {path: 'insumos', component: InsumosComponent},
-  {path: 'insumos-form/:id', component: InsumosFormComponent},
-  {path: 'insumos-ventas', component: InsumosVentasComponent},
+  {path: 'login', component: LoginComponent}, 
+  {path: 'plan', component: PlanComponent}, 
+  {path: 'perfil', component: PerfilComponent}, 
+  {path: 'registroAlumnos', component: RegistroAlumnosComponent}, 
+  {path: 'registroAlumnos-Form/:id', component: RegistroAlumnosFormComponent}, 
+  {path: 'anuncios', component: AnunciosComponent}, 
+  {path: 'insumos', component: InsumosComponent}, 
+  {path: 'insumos-form/:id', component: InsumosFormComponent}, 
+  {path: 'insumos-ventas', component: InsumosVentasComponent}, 
   {path: 'pago', component: PagoComponent},
-
+  {path: 'factura', component: FacturaComponent},
+  {path: 'estadisticas', component: EstadisticasComponent},  
+  {path: 'estadisticas-pago', component: EstadisticasPagoComponent},  
+  {path: 'estadisticas-ingreso', component: EstadisticasIngresoComponent},
+  {path: 'estadisticas-asistencia', component: EstadisticasAsistenciaComponent},
+  {path: 'estadisticas-cuota', component: EstadisticasCuotaComponent},
+  {path: 'estadisticas-insumo', component: EstadisticasInsumoComponent},
   {path: 'alumno-perfil', component: AlumnoHomeComponent},
   {path: 'alumno-perfil-editar', component: AlumnoFormModificarComponent},
   {path: 'alumno-asistencias', component: AlumnoAsistenciasComponent},
   {path: 'alumno-rutinas', component: AlumnoRutinasComponent},
   {path: 'alumno-pagos', component: AlumnoPagoCuotasComponent},
-
   {path: 'generar-rutina', component: GenerarRutinaComponent},
   {path: '**', component: HomeComponent}
 ];

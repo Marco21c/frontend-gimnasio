@@ -8,28 +8,30 @@
                     <th scope="col">#</th>
                     <th scope="col">Apellidos</th>
                     <th scope="col">Nombres</th>
-                    <th scope="col">DNI</th>
+                    <th scope="col" class="d-none d-md-table-cell">DNI</th>
                     <th scope="col">Fecha de Inscripcion</th>
-                    <th scope="col">Usuario</th>
+                    <th scope="col" class="d-none d-md-table-cell">Usuario</th>
                     <th scope="col">Acciones</th>
+
                 </tr>
             </thead>
             <tbody>
-                <tr *ngFor="let alumno of alumnos">
-                    <th scope="row">{{alumno._id}}</th>
+                <tr *ngFor="let alumno of alumnos, let i = index">
+                    <th scope="row">{{i+1}}</th>
                     <td>{{alumno.apellidos}}</td>
                     <td>{{alumno.nombres}}</td>
-                    <td>{{alumno.dni}}</td>
+                    <td class="d-none d-md-table-cell">{{alumno.dni}}</td>
                     <td>{{alumno.fechaInscripcion | date:'dd/MM/yyyy'}}</td>
-                    <td *ngIf="alumno.user != null">Si</td>
-                    <td *ngIf="alumno.user == null">No</td>
+                    <td *ngIf="alumno.user != null" class="d-none d-md-table-cell">Si</td>
+                    <td *ngIf="alumno.user == null" class="d-none d-md-table-cell">No</td>
                     <td>
-                        <button type="button" class="btn btn-warning" (click)="modificarAlumno(alumno)">Modificar</button>
-                        <button type="button" class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#exampleModal"
-                        (click)="alumnoAEliminar = alumno">Eliminar</button>
+                        <button type="button" class="btn btn-warning btn-sm"
+                            (click)="modificarAlumno(alumno)">Modificar</button>
+                        <button type="button" class="btn btn-danger btn-sm" data-bs-toggle="modal"
+                            data-bs-target="#exampleModal" (click)="alumnoAEliminar = alumno">Eliminar</button>
                     </td>
                 </tr>
-        
+
             </tbody>
         </table>
     </table>

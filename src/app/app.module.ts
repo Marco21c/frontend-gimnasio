@@ -24,6 +24,13 @@ import { InsumosFormComponent } from './components/insumos-form/insumos-form.com
 import { PagoComponent } from './components/pago/pago.component';
 import { GenerarRutinaComponent } from './components/generar-rutina/generar-rutina.component';
 import { InsumosVentasComponent } from './components/insumos-ventas/insumos-ventas.component';
+import { EstadisticasComponent } from './components/encargado/estadisticas/estadisticas.component';
+import { EstadisticasPagoComponent } from './components/encargado/estadisticas-pago/estadisticas-pago.component';
+import { EstadisticasIngresoComponent } from './components/encargado/estadisticas-ingreso/estadisticas-ingreso.component';
+import { EstadisticasAsistenciaComponent } from './components/encargado/estadisticas-asistencia/estadisticas-asistencia.component';
+import { EstadisticasCuotaComponent } from './components/encargado/estadisticas-cuota/estadisticas-cuota.component';
+import { EstadisticasInsumoComponent } from './components/encargado/estadisticas-insumo/estadisticas-insumo.component';
+import { FacturaComponent } from './components/factura/factura.component';
 import { AlumnoHomeComponent } from './components/alumno/alumno-home/alumno-home.component';
 import { AlumnoAsistenciasComponent } from './components/alumno/alumno-asistencias/alumno-asistencias.component';
 import { AlumnoRutinasComponent } from './components/alumno/alumno-rutinas/alumno-rutinas.component';
@@ -57,6 +64,13 @@ import { ValidacionLetrasDirective } from './directivas/validacion-letras.direct
     PagoComponent,
     GenerarRutinaComponent,
     InsumosVentasComponent,
+    EstadisticasComponent,
+    EstadisticasPagoComponent,
+    EstadisticasIngresoComponent,
+    EstadisticasAsistenciaComponent,
+    EstadisticasCuotaComponent,
+    EstadisticasInsumoComponent,
+    FacturaComponent,
     AlumnoHomeComponent,
     AlumnoAsistenciasComponent,
     AlumnoRutinasComponent,
