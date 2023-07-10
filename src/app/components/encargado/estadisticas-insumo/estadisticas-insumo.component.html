@@ -85,6 +85,65 @@
       </div>
     </div>
     <div class="col-11 contenido">
+      <div class="container">
+        <p class="fs-3">PAGOS DE INSUMOS</p>
+        <div>
+          <hr>
+          <h6>Filtros</h6>
+          <form action="">
+            <div class="row">
+              <div class="col-sm-4 col-md-5">
+                <div class="mb-3">
+                  <label for="fechadesde" class="form-label">Fecha desde</label>
+                  <input type="date" class="form-control" id="fechadesde" name="fechadesde" [(ngModel)]="fechaDesde"
+                    max="{{ fechaHoy }}" />
+                </div>
+              </div>
+              <div class="col-sm-4 col-md-5">
+                <div class="mb-3">
+                  <label for="fechahasta" class="form-label">Fecha hasta</label>
+                  <input type="date" class="form-control" id="fechahasta" name="fechahasta" [(ngModel)]="fechaHasta"
+                    max="{{ fechaHoy }}" />
+                </div>
+              </div>
+            </div>
+          </form>
+          <button type="button" class="btn btn-primary" (click)="filtrar()"
+            [disabled]="!fechaDesde || !fechaHasta">Filtrar</button>
+          <button type="button" class="btn btn-primary" (click)="limpiarFiltros()">Borrar</button>
+          <hr>
+        </div>
+
+        <strong class="d-none d-sm-block"> Cantidad Total: {{pagosInsumos.length}}</strong>
+        <div class="table-container d-none d-sm-block">
+          <table class="table table-striped">
+            <thead>
+              <tr>
+                <th scope="col">#</th>
+                <th scope="col">Fecha</th>
+                <th scope="col">Medio de Pago</th>
+                <th scope="col">Total</th>
+                <th scope="col" class="d-none d-md-table-cell">Insumos</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let p of pagosInsumos, let i = index">
+                <th scope="row">{{i + 1}}</th>
+                <td>{{p.fecha}}</td>
+                <td>{{p.medioPago}}</td>
+                <td>{{"$ " + p.total}}</td>
+                <td class="d-none d-md-table-cell">
+                  <ul>
+                    <li *ngFor="let i of p.insumos">{{i.nombre}}</li>
+                  </ul>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <br>
+        
       </div>
+    </div>
     </div>
   </div>
