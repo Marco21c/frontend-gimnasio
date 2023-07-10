@@ -41,7 +41,7 @@ export class LoginComponent implements OnInit {
           }
         },
         error => {
-          alert("Error de conexion");
+          alert(error.error.error);
           console.log("error en conexion");
           console.log(error);
         });

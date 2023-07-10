@@ -2,8 +2,10 @@
   <h1 class="text-center mb-4">Bienvenido/a {{alumno.nombres}}</h1>
   <div class="row">
     <div class="col-md-4">
-      <img [src]="alumno.fotoPerfil" alt="Imagen de Perfil" class="img-fluid rounded-circle">
+      <img *ngIf="alumno.fotoPerfil" [src]="alumno.fotoPerfil" alt="Imagen de Perfil" class="img-fluid rounded-circle">
+      <img *ngIf="!alumno.fotoPerfil" src="../../../assets/images/usuarios/avatar-default.png" alt="Imagen de Perfil Predeterminada" class="fixed-size-img rounded-circle">
     </div>
+
     <div class="col-md-4">
       <h2 class="text-primary">TUS DATOS PERSONALES</h2>
       <p><strong class="text-secondary">Nombres:</strong> {{alumno.nombres}}</p>
