@@ -33,6 +33,9 @@ import { ValidacionCaracteresDirective } from './directivas/validacion-caractere
 import { ValidacionNumerosDirective } from './directivas/validacion-numeros.directive';
 import { ValidacionFechaNacimientoDirective } from './directivas/validacion-fecha-nacimiento.directive';
 import { ValidacionUrlDirective } from './directivas/validacion-url.directive';
+import {BrowserAnimationsModule} from "@angular/platform-browser/animations";
+import {ToastrModule} from "ngx-toastr";
+import { ValidacionLetrasDirective } from './directivas/validacion-letras.directive';
 
 @NgModule({
   declarations: [
@@ -62,14 +65,17 @@ import { ValidacionUrlDirective } from './directivas/validacion-url.directive';
     ValidacionCaracteresDirective,
     ValidacionNumerosDirective,
     ValidacionFechaNacimientoDirective,
-    ValidacionUrlDirective
+    ValidacionUrlDirective,
+    ValidacionLetrasDirective
   ],
   imports: [
     BrowserModule,
     AppRoutingModule,
     FormsModule,
     HttpClientModule,
-    ReactiveFormsModule
+    ReactiveFormsModule,
+    BrowserAnimationsModule, // required animations module
+    ToastrModule.forRoot(), // ToastrModule added
   ],
   providers: [LoginService,
     {

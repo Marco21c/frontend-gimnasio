@@ -2,6 +2,7 @@ import {Component, OnInit} from '@angular/core';
 import {AlumnoService} from "../../../services/alumno/alumno.service";
 import {Alumno} from "../../../models/alumno/alumno";
 import {Router} from "@angular/router";
+import {ToastrService} from "ngx-toastr";
 
 @Component({
   selector: 'app-alumno-home', templateUrl: './alumno-home.component.html', styleUrls: ['./alumno-home.component.css']
@@ -11,7 +12,8 @@ export class AlumnoHomeComponent implements OnInit {
   alumno !: Alumno;
 
   constructor(private alumnoService: AlumnoService,
-              private router: Router
+              private router: Router,
+              private toastrService: ToastrService
   ) {
     this.alumno = new Alumno();
   }
@@ -27,7 +29,7 @@ export class AlumnoHomeComponent implements OnInit {
         this.alumno = new Alumno();
         Object.assign(this.alumno, result);
       }, error: err => {
-        alert(err.msg);
+        this.toastrService.error(err.msg, "Error al obtener el alumno", {positionClass: 'toast-top-right'});
       }
     });
   }

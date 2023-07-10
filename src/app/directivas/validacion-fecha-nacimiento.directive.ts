@@ -1,24 +1,30 @@
 import { Directive } from '@angular/core';
-import {AbstractControl, NG_VALIDATORS} from "@angular/forms";
+import {AbstractControl, NG_VALIDATORS, ValidationErrors, ValidatorFn} from "@angular/forms";
 
-function validarFechaNacimiento(control: AbstractControl): { [key: string]: any } | null {
-  const fechaNacimiento = control.value;
-  const fechaActual = new Date();
+function validarFechaNacimiento(): ValidatorFn {
+  return (control: AbstractControl): ValidationErrors | null => {
+    const fechaNacimiento = new Date(control.value);
+    const fechaActual = new Date();
 
-  if (fechaNacimiento > fechaActual) {
-    return { fechaInvalida: true };
-  }
+    if (fechaNacimiento.getTime() > fechaActual.getTime()) {
+      return { fechaInvalida: true };
+    }
 
-  return null;
+    return null;
+  };
 }
 @Directive({
   selector: '[fecha-nacimiento]',
-  providers: [{
-    provide: NG_VALIDATORS, multi: true, useValue: validarFechaNacimiento
-  }]
+  providers: [
+    {
+      provide: NG_VALIDATORS,
+      useExisting: ValidacionFechaNacimientoDirective,
+      multi: true
+    }
+  ]
 })
 export class ValidacionFechaNacimientoDirective {
-
-  constructor() { }
-
+  validate(control: AbstractControl): ValidationErrors | null {
+    return validarFechaNacimiento()(control);
+  }
 }

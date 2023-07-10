@@ -1,6 +1,8 @@
 import {Component, OnInit} from '@angular/core';
 import {Rutina} from "../../../models/rutina/rutina";
 import {AlumnoService} from "../../../services/alumno/alumno.service";
+import {ToastrService} from "ngx-toastr";
+import {Ejercicio} from "../../../models/entrenador/ejercicio/ejercicio";
 
 @Component({
   selector: 'app-alumno-rutinas',
@@ -10,8 +12,10 @@ import {AlumnoService} from "../../../services/alumno/alumno.service";
 export class AlumnoRutinasComponent implements OnInit {
   rutinas !: Array<Rutina>;
   rutinasAsignadas!: string;
+  ejercicios!:Array<Ejercicio>;
 
-  constructor(private alumnoService: AlumnoService) {
+  constructor(private alumnoService: AlumnoService,
+              private toastrService: ToastrService) {
   }
 
   ngOnInit(): void {
@@ -21,6 +25,7 @@ export class AlumnoRutinasComponent implements OnInit {
   getRutinasDelAlumno(idAlumno: any) {
     this.alumnoService.getRutinas(idAlumno).subscribe({
       next: result => {
+        console.log(result)
         this.rutinasAsignadas = result.total;
         let rutina = new Rutina();
         this.rutinas = new Array<Rutina>();
@@ -30,8 +35,12 @@ export class AlumnoRutinasComponent implements OnInit {
           rutina = new Rutina();
         });
       }, error: err => {
-        alert(err.msg);
+        this.toastrService.error(err.error.msg, "Error al obtener las rutinas del alumno", {positionClass: 'toast-top-right'});
       }
     });
+  }
+
+  verInformacionRutina(rutina: Rutina) {
+    this.ejercicios = rutina.ejercicios;
   }
 }

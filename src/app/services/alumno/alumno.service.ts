@@ -1,4 +1,4 @@
-import { HttpClient, HttpHeaders } from '@angular/common/http';
+import {HttpClient, HttpHeaders, HttpParams} from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { Alumno } from 'src/app/models/alumno/alumno';
@@ -23,8 +23,19 @@ export class AlumnoService {
    * ● Modificar sus datos personales (PERFIL)
    * ● integrar los días de asistencia con el calendario de gmail (TODO)
    */
-  public getAsistencias(idAlumno: any): Observable<any> {
-    return this._http.get(this.urlBase+'/'+idAlumno+'/asistencias');
+  public getAsistencias(idAlumno: any, dia: string, mes: string): Observable<any> {
+
+    let params = new HttpParams();
+
+    if (dia) {
+      params = params.set('dia', dia);
+    }
+
+    if (mes) {
+      params = params.set('mes', mes);
+    }
+
+    return this._http.get(this.urlBase + '/' + idAlumno + '/asistencias', {params: params});
   }
 
   public getRutinas(idAlumno: any): Observable<any> {

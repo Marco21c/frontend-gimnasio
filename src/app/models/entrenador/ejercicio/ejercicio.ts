@@ -5,6 +5,7 @@ export class Ejercicio {
    descripcion!: string;
    musculoTrabajado!: string;
    nivelRequerido!: string
+   nivelDificultad!: string
    repeticiones!: string
    imagen!: string
    video!: string

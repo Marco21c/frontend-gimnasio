@@ -8,14 +8,15 @@
         <div class="mb-3">
           <label for="nombres" class="form-label">Nombres</label>
           <input type="text" class="form-control" id="nombres" [(ngModel)]="alumno.nombres" name="nombres"
-                 placeholder="Ingrese sus nombres" required minlength="4" #nombre="ngModel" caracter-especial>
-
+                 placeholder="Ingrese sus nombres" required minlength="4" #nombre="ngModel" caracter-especial
+                 pattern="^[a-zA-Z\s]+$">
           <div *ngIf="nombre.invalid && (nombre.dirty || nombre.touched)" class="error-message">
             <div *ngIf="nombre.errors?.['required']" class="error-text"> El nombre es requerido.</div>
             <div *ngIf="nombre.errors?.['minlength']" class="error-text"> El nombre debe tener al menos 4 caracteres.
             </div>
             <div *ngIf="nombre.errors?.['caracterEspecial']" class="error-text"> No se permiten caracteres especiales.
             </div>
+            <div *ngIf="nombre.errors?.['pattern']" class="error-text">Ingrese un nombre válido.</div>
           </div>
         </div>
       </div>
@@ -23,8 +24,8 @@
         <div class="mb-3">
           <label for="apellidos" class="form-label">Apellidos</label>
           <input type="text" class="form-control" id="apellidos" [(ngModel)]="alumno.apellidos" name="apellidos"
-                 placeholder="Ingrese sus apellidos" required minlength="4" #apellido="ngModel" caracter-especial>
-
+                 placeholder="Ingrese sus apellidos" required minlength="4" #apellido="ngModel" caracter-especial
+                 pattern="^[a-zA-Z\s]+$">
           <div *ngIf="apellido.invalid && (apellido.dirty || apellido.touched)" class="error-message">
             <div *ngIf="apellido.errors?.['required']" class="error-text"> El apellido es requerido.</div>
             <div *ngIf="apellido.errors?.['minlength']" class="error-text"> El apellido debe tener al menos 4
@@ -33,6 +34,7 @@
             <div *ngIf="apellido.errors?.['caracterEspecial']" class="error-text"> No se permiten caracteres
               especiales.
             </div>
+            <div *ngIf="apellido.errors?.['pattern']" class="error-text">Ingrese un apellido válido.</div>
           </div>
 
         </div>
@@ -62,11 +64,9 @@
         <div class="col-md-6">
           <div class="mb-3">
             <label for="fechaNacimiento" class="form-label">Fecha de Nacimiento</label>
-            <input type="date" class="form-control" id="fechaNacimiento"
-                   [ngModel]="getFormattedDate(alumno.fechaNacimiento)"
-                   (ngModelChange)="alumno.fechaNacimiento = $event" name="fechaNacimiento"
-                   required #fNacimiento="ngModel" fecha-nacimiento>
-
+            <input id="fechaNacimiento" name="fechaNacimiento"
+                   class="form-control"
+                   required type="date" [(ngModel)]="alumno.fechaNacimiento" #fNacimiento="ngModel" fecha-nacimiento>
             <div *ngIf="fNacimiento.invalid && (fNacimiento.dirty || fNacimiento.touched)" class="error-message">
               <div *ngIf="fNacimiento.errors?.['required']" class="error-text">La fecha de nacimiento es requerida.
               </div>
@@ -143,9 +143,12 @@
     </div>
     <hr>
 
-    <div *ngIf="errorMessage" style="background-color: red; color: white; padding: 10px;">{{ errorMessage }}</div>
-
     <div class="text-center">
+      <button type="button" class="btn btn-primary m-2" [routerLink]="'/alumno-perfil'">
+        Volver
+      </button>
+
+
       <button type="button" class="btn btn-primary m-2" data-bs-toggle="modal" data-bs-target="#staticBackdrop"
               [disabled]="alumnoForm.invalid">
         Actualizar los datos
