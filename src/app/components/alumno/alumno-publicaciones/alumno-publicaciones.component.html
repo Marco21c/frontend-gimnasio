@@ -1,0 +1,30 @@
+<div class="bg-dark">
+<div class="container p-3">
+<form role="search">
+  <div class="row">
+  <div class="col-12 col-md-6 mt-4">
+    <input class="form-control p-3" type="text" placeholder="¿Que estas pensando? ..." aria-label="Search" name="publicacion" [(ngModel)]="publicacion.descripcion">
+  </div>
+  <div class="col-12 col-md-6 mt-4">
+    <input class="form-control p-3" type="text" placeholder="Ingresa link de foto aqui" aria-label="Search" name="img" [(ngModel)]="publicacion.imagen">
+  </div>
+  <div class="col-1 mt-2">
+    <button class="btn btn-outline-danger" type="submit" (click)="agregarPublicacion()">Publicar</button>
+  </div>
+   </div>
+  </form>
+<h4 class="text-end text-danger mb-4 mt-4">Total de publicaciones: {{totalPublicaciones}} </h4>
+</div>
+
+<div class="row d-flex justify-content-center m-0">
+  <div class="card text-bg-dark col-md-5 p-3 mb-5 m-2"  *ngFor="let publicacion of publicaciones">
+    <p class="card-text">{{publicacion.fecha}}</p>
+
+    <img src="{{publicacion.imagen}}" class="card-img-top p-3" alt="" height="400px">  <div class="card-body">
+
+      <h5 class="card-title p-3 text-center ">{{publicacion.descripcion}}</h5>
+
+    </div>
+  </div>
+  </div>
+</div>
