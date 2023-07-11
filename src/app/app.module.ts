@@ -85,7 +85,7 @@ import { EntrenadorRutinasFormComponent } from './components/entrenador/entrenad
     ValidacionUrlDirective,
     ValidacionLetrasDirective,
     EntrenadorRutinasComponent,
-    EntrenadorRutinasFormComponent
+    EntrenadorRutinasFormComponent,
     ValidacionLetrasDirective,
     AlumnoPublicacionesComponent
   ],
