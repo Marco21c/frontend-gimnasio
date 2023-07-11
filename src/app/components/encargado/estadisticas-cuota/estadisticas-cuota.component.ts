@@ -47,8 +47,8 @@ export class EstadisticasCuotaComponent implements OnInit {
     // Set chart options
     var options = {
       'title': 'Tipos de pago',
-      'width': 600,
-      'height': 500
+      'width': 400,
+      'height': 300
     };
 
     // Instantiate and draw our chart, passing in some options.
