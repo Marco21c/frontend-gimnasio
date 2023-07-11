@@ -90,7 +90,7 @@ export class InsumosComponent implements OnInit {
             this.pagoService.enviarFacturaPago(result.idPago).subscribe(
               result => {
                 this.toastrService.info(result.message, "Factura enviada", {positionClass: 'toast-top-right', timeOut: 1000});
-                location.reload, 5000;
+                location.reload();
               },
               error => {
                 this.toastrService.error(error.error.error, "Error en el envío de factura", {positionClass: 'toast-top-right'});

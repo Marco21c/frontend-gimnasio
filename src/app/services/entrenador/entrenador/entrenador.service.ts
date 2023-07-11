@@ -7,7 +7,7 @@ import { Observable } from 'rxjs';
 })
 export class EntrenadorService {
 
-  urlBase: string = 'http://localhost:3000/api';
+  urlBase: string = 'http://54.146.107.215:3000/api';
 
   constructor(private _http: HttpClient) { }
 
