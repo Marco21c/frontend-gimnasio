@@ -81,4 +81,8 @@ export class AlumnoService {
   public verificarDni(dni:string): Observable<any> {
     return this._http.get(this.urlBase + "/dni/" + dni);
   }
+  public getInscripPorMes(): Observable<any> {
+    const headers = new HttpHeaders().set('Content-Type', 'application/json');
+    return this._http.get(this.urlBase + "/ingresos/mes");
+  }
 }
