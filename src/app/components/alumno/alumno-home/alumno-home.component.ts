@@ -29,7 +29,8 @@ export class AlumnoHomeComponent implements OnInit {
         this.alumno = new Alumno();
         Object.assign(this.alumno, result);
       }, error: err => {
-        this.toastrService.error(err.msg, "Error al obtener el alumno", {positionClass: 'toast-top-right'});
+        console.log(err);
+        this.toastrService.error(err.error.msg, "Error al obtener el alumno", {positionClass: 'toast-top-right'});
       }
     });
   }

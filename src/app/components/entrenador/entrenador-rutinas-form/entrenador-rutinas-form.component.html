@@ -1,0 +1,52 @@
+<div class="container">
+  <form class="m-5 p-5">
+    <div class="form-group">
+      <label for="nombre">Nombre</label>
+      <input type="text" class="form-control" id="nombre" [(ngModel)]="rutina.nombre" name="nombre" required>
+    </div>
+
+    <div class="form-group">
+      <label for="descripcion">Descripción</label>
+      <textarea class="form-control" id="descripcion" [(ngModel)]="rutina.descripcion" name="descripcion" required></textarea>
+    </div>
+
+    <div class="form-group">
+      <label for="nivelDificultad">Nivel de Dificultad</label>
+      <select class="form-control" id="nivelDificultad" [(ngModel)]="rutina.nivelDificultad" name="nivelDificultad" required>
+        <option value="principiante">Principiante</option>
+        <option value="intermedio">Intermedio</option>
+        <option value="avanzado">Avanzado</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="objetivo">Objetivo</label>
+      <input type="text" class="form-control" id="objetivo" [(ngModel)]="rutina.objetivo" name="objetivo" required>
+    </div>
+
+    <div class="form-group">
+      <label for="tipoEntrenamiento">Tipo de Entrenamiento</label>
+      <input type="text" class="form-control" id="tipoEntrenamiento" [(ngModel)]="rutina.tipoEntrenamiento" name="tipoEntrenamiento" required>
+    </div>
+
+    <div class="form-group">
+      <label for="entrenador">Entrenador</label>
+      <input type="text" class="form-control" id="entrenador" [(ngModel)]="rutina.entrenador" name="entrenador" required>
+    </div>
+
+    <div class="form-group">
+      <label for="fechaCreacion">Fecha de Creación</label>
+      <input type="date" class="form-control" id="fechaCreacion" [(ngModel)]="rutina.fechaCreacion" name="fechaCreacion" required>
+    </div>
+
+    <div class="form-group">
+      <label for="ejercicios">Ejercicios</label>
+      <input type="text" class="form-control" id="ejercicios" [(ngModel)]="rutina.ejercicios" name="ejercicios" required>
+    </div>
+
+    <div class="form-group m-3">
+      <button type="submit" class="btn btn-primary">Guardar</button>
+      <button type="submit" class="btn btn-primary ms-2">Volver</button>
+    </div>
+  </form>
+</div>
