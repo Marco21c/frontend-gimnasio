@@ -36,4 +36,7 @@ export class InsumosService {
     console.log(insumos);
     return this._http.post(this.urlBase + "/insumo/actualizar", body, { headers: headers });
   }
+  obtenerInsumosSinStock(): Observable<any> {
+    return this._http.get(this.urlBase + "/insumo/sin-stock");
+  }
 }
