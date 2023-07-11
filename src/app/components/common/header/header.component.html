@@ -7,9 +7,7 @@
 
       <ul class="nav col-12 col-lg-auto me-lg-auto mb-2 justify-content-center mb-md-0">
         <li><a href="#" class="nav-link px-2 text-white">Home</a></li>
-        <li><a href="#" class="nav-link px-2 text-white">Actividades</a></li>
         <li><a [routerLink]="['plan']" class="nav-link px-2 text-white">Planes</a></li>
-        <li><a href="#" class="nav-link px-2 text-white">Nosotros</a></li>
         <li><a [routerLink]="['instalaciones']" class="nav-link px-2 text-white">Instalaciones</a></li>
         <li><a [routerLink]="['contacto']" class="nav-link px-2 text-white">Contacto</a></li>
 
@@ -19,7 +17,7 @@
         <button type="button" class="btn btn-outline-light me-2" *ngIf="!loginService.userLoggedIn()" [routerLink]="['login']">
           Login
         </button>
-        <button type="button" class="btn btn-warning" *ngIf="!loginService.userLoggedIn()">Sign-up</button>
+        
 
         <div class="dropdown" *ngIf="loginService.userLoggedIn()">
           <button class="btn btn-outline-light dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
