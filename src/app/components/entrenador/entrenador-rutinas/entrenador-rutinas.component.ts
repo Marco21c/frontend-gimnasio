@@ -10,7 +10,15 @@ import {Alumno} from "../../../models/alumno/alumno";
 })
 export class EntrenadorRutinasComponent implements OnInit {
 
+  planes = ["Gold","Libre","3 dias"];
   alumnos!: Array<Alumno>;
+
+  dni!: any;
+  plan!: any;
+  apellido!: any;
+  nombre!: any;
+  email!: any;
+
 
   constructor(
     private entrenadorService: EntrenadorService,
@@ -20,13 +28,13 @@ export class EntrenadorRutinasComponent implements OnInit {
 
   ngOnInit(): void {
   this.getRutinas(sessionStorage.getItem("userid"));
-    this.getAlumnos();
+  this.getAlumnos();
   }
 
   getRutinas(idEntrenador: any) {
     this.entrenadorService.obtenerRutinasAsociadasAlEntrenador(idEntrenador).subscribe({
       next: result => {
-      console.log(result);
+      // console.log(result);
       },error: err =>{
         this.toastrService.error(err.error.msg, "Error al obtener las rutinas", {positionClass: 'toast-top-right'});
       }
@@ -34,7 +42,7 @@ export class EntrenadorRutinasComponent implements OnInit {
   }
 
   getAlumnos() {
-    this.entrenadorService.getAlumnos().subscribe({
+    this.entrenadorService.getAlumnos(this.dni, this.plan, this.apellido, this.nombre, this.email).subscribe({
       next: result => {
         let alumno = new Alumno();
         this.alumnos = new Array<Alumno>();

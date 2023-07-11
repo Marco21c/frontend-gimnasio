@@ -1,7 +1,9 @@
 import {Component, OnInit} from '@angular/core';
 import {Rutina} from "../../../models/rutina/rutina";
 import {Ejercicio} from "../../../models/entrenador/ejercicio/ejercicio";
-import {Router} from "@angular/router";
+import {ActivatedRoute, Router} from "@angular/router";
+import {EntrenadorService} from "../../../services/entrenador/entrenador/entrenador.service";
+import {ToastrService} from "ngx-toastr";
 
 @Component({
   selector: 'app-entrenador-rutinas-form',
@@ -9,14 +11,20 @@ import {Router} from "@angular/router";
   styleUrls: ['./entrenador-rutinas-form.component.css']
 })
 export class EntrenadorRutinasFormComponent implements OnInit {
-  rutina!: Rutina;
+  alumnoId!: string;
+  rutina: Rutina = new Rutina();
   ejercicioNuevo!: Ejercicio;
   ejercicioSeleccionado!: Ejercicio;
   ejercicioSeleccionadoOriginal!: Ejercicio;
   ejercicios!: Array<Ejercicio>;
 
-  constructor(private router: Router) {
-    this.rutina = new Rutina();
+  constructor(
+              private router: Router,
+              private activatedRoute: ActivatedRoute,
+              private entrenadorService: EntrenadorService,
+              private toastrService: ToastrService
+
+  ) {
     this.ejercicios = new Array<Ejercicio>();
     this.ejercicioNuevo = new Ejercicio();
     this.ejercicioSeleccionado = new Ejercicio();
@@ -24,6 +32,9 @@ export class EntrenadorRutinasFormComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    this.activatedRoute.queryParams.subscribe(params => {
+      this.alumnoId = params['alumnoId'];
+    });
   }
 
   agregarEjercicio(ejercicio: Ejercicio) {
@@ -53,4 +64,21 @@ export class EntrenadorRutinasFormComponent implements OnInit {
   cancelarEdicion() {
     this.ejercicioSeleccionado = this.ejercicioSeleccionadoOriginal
   }
+
+  asignarRutina(rutina: Rutina) {
+    let idEntrenador = sessionStorage.getItem("userid");
+    this.rutina.ejercicios = this.ejercicios;
+    this.entrenadorService.agregarRutina(idEntrenador, this.alumnoId, rutina).subscribe({
+      next: result => {
+        console.log(result);
+        this.toastrService.success(result.msg, "Rutinas", { positionClass: 'toast-top-right' });
+        this.router.navigate(['entrenador-generar-rutina']);
+      },
+      error: err => {
+        console.log(err);
+        this.toastrService.error(err.error.msg, "Rutinas", { positionClass: 'toast-top-right' });
+      }
+    });
+  }
+
 }

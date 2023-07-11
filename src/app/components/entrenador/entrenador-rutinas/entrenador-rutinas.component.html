@@ -9,40 +9,41 @@
       <div class="col-md-3">
         <div class="form-group">
           <label for="filtroDNI">DNI</label>
-          <input type="text" class="form-control" id="filtroDNI" placeholder="Ingrese el DNI">
+          <input type="text" class="form-control" id="filtroDNI" placeholder="Ingrese el DNI" [(ngModel)]="dni">
         </div>
       </div>
-      <div class="col-md-3">
-        <div class="form-group">
-          <label for="filtroTipoPlan">Tipo de Plan</label>
-          <select class="form-control" id="filtroTipoPlan">
-            <option value="">Todos</option>
-            <option value="plan1">Plan 1</option>
-            <option value="plan2">Plan 2</option>
-          </select>
-        </div>
-      </div>
+
+<!--      <div class="col-md-3">-->
+<!--        <div class="form-group">-->
+<!--          <label for="filtroTipoPlan">Tipo de Plan</label>-->
+<!--          <select id="filtroTipoPlan" class="form-control" [(ngModel)]="plan">-->
+<!--            <option value="" disabled selected="selected">Todos</option>-->
+<!--            <option *ngFor="let p of planes" value="p">{{p}}</option>-->
+<!--          </select>-->
+<!--        </div>-->
+<!--      </div>-->
+
       <div class="col-md-3">
         <div class="form-group">
           <label for="filtroApellido">Apellido</label>
-          <input type="text" class="form-control" id="filtroApellido" placeholder="Ingrese el Apellido">
+          <input type="text" class="form-control" id="filtroApellido" placeholder="Ingrese el Apellido" [(ngModel)]="apellido">
         </div>
       </div>
       <div class="col-md-3">
         <div class="form-group">
           <label for="filtroNombre">Nombre</label>
-          <input type="text" class="form-control" id="filtroNombre" placeholder="Ingrese el Nombre">
+          <input type="text" class="form-control" id="filtroNombre" placeholder="Ingrese el Nombre" [(ngModel)]="nombre">
         </div>
       </div>
       <div class="col-md-3 pt-2">
         <div class="form-group">
           <label for="filtroEmail">Email</label>
-          <input type="email" class="form-control" id="filtroEmail" placeholder="Ingrese el Email">
+          <input type="email" class="form-control" id="filtroEmail" placeholder="Ingrese el Email" [(ngModel)]="email">
         </div>
       </div>
     </div>
     <div class="text-center">
-      <button type="submit" class="btn btn-primary btn-lg">Buscar</button>
+      <button type="submit" class="btn btn-primary btn-lg" (click)="getAlumnos()">Buscar</button>
     </div>
   </form>
 
@@ -72,7 +73,7 @@
         </td>
         <td>{{ alumno.plan.nombre }}</td>
         <td>
-          <button type="button" class="btn btn-success" [routerLink]="['/entrenador-rutina-form']">Agregar rutina</button>
+          <button type="button" class="btn btn-success" [routerLink]="['/entrenador-rutina-form']" [queryParams]="{ alumnoId: alumno._id }">Agregar rutina</button>
           <button type="button" class="btn btn-warning me-2 ms-2">Editar rutina</button>
           <button type="button" class="btn btn-danger">Eliminar rutina</button>
           <button type="button" class="btn btn-outline-info ms-2" *ngIf="alumno.rutinas.length != 0">Ver rutinas</button>
