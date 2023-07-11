@@ -47,6 +47,9 @@ import { AlumnoPublicacionesComponent } from './components/alumno/alumno-publica
 import { AlumnoControlPesoComponent } from './components/alumno/alumno-control-peso/alumno-control-peso.component';
 import { EntrenadorRutinasComponent } from './components/entrenador/entrenador-rutinas/entrenador-rutinas.component';
 import { EntrenadorRutinasFormComponent } from './components/entrenador/entrenador-rutinas-form/entrenador-rutinas-form.component';
+import { BalancePlanComponent } from './components/encargado/balance-plan/balance-plan.component';
+import { BalancePlanFormComponent } from './components/encargado/balance-plan-form/balance-plan-form.component';
+import { BalancePlanHistoricoComponent } from './components/encargado/balance-plan-historico/balance-plan-historico.component';
 
 @NgModule({
   declarations: [
@@ -90,7 +93,10 @@ import { EntrenadorRutinasFormComponent } from './components/entrenador/entrenad
     EntrenadorRutinasComponent,
     EntrenadorRutinasFormComponent,
     ValidacionLetrasDirective,
-    AlumnoPublicacionesComponent
+    AlumnoPublicacionesComponent,
+    BalancePlanComponent,
+    BalancePlanFormComponent,
+    BalancePlanHistoricoComponent
   ],
   imports: [
     BrowserModule,

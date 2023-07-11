@@ -12,7 +12,7 @@ export class AlumnoService {
   urlBase: string;
 
   constructor(private _http: HttpClient) {
-    this.urlBase = "http://localhost:3000/api/alumno";
+    this.urlBase = "http://54.146.107.215:3000/api/alumno";
   }
 
   /**
@@ -80,12 +80,12 @@ export class AlumnoService {
     return this._http.put(this.urlBase + "/" + alumno._id, body, { headers: headers });
   }
   public eliminarAlumno(id: string): Observable<any> {
-    return this._http.delete("http://localhost:3000/api/admin/alumnos/" + id);
+    return this._http.delete("http://54.146.107.215:3000/api/admin/alumnos/" + id);
   }
   public enviarCredenciales(id: string, pass: string): Observable<any> {
     const headers = new HttpHeaders().set('Content-Type', 'application/json');
     const body = { pass: pass };
-    return this._http.post("http://localhost:3000/api/admin/alumno/" + id, body, { headers: headers });
+    return this._http.post("http://54.146.107.215:3000/api/admin/alumno/" + id, body, { headers: headers });
   }
   public verificarDni(dni:string): Observable<any> {
     return this._http.get(this.urlBase + "/dni/" + dni);

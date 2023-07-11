@@ -28,8 +28,11 @@ import {AlumnoFormModificarComponent} from "./components/alumno/alumno-form-modi
 import { AlumnoPublicacionesComponent } from './components/alumno/alumno-publicaciones/alumno-publicaciones.component';
 
 import { AlumnoControlPesoComponent } from './components/alumno/alumno-control-peso/alumno-control-peso.component';
-import { EntrenadorRutinasComponent} from "./components/entrenador/entrenador-rutinas/entrenador-rutinas.component";
-import { EntrenadorRutinasFormComponent} from "./components/entrenador/entrenador-rutinas-form/entrenador-rutinas-form.component";
+import {EntrenadorRutinasComponent} from "./components/entrenador/entrenador-rutinas/entrenador-rutinas.component";
+import {EntrenadorRutinasFormComponent} from "./components/entrenador/entrenador-rutinas-form/entrenador-rutinas-form.component";
+import { BalancePlanComponent } from './components/encargado/balance-plan/balance-plan.component';
+import { BalancePlanFormComponent } from './components/encargado/balance-plan-form/balance-plan-form.component';
+import { BalancePlanHistoricoComponent } from './components/encargado/balance-plan-historico/balance-plan-historico.component';
 
 const routes: Routes = [
   {path: 'home', component: HomeComponent},
@@ -61,6 +64,9 @@ const routes: Routes = [
   {path: 'alumno-control-peso',component:AlumnoControlPesoComponent},
   {path: 'entrenador-generar-rutina', component: EntrenadorRutinasComponent},
   {path: 'entrenador-rutina-form', component: EntrenadorRutinasFormComponent},
+  {path: 'balancePlanes', component: BalancePlanComponent},
+  {path: 'balancePlanes-form/:id', component: BalancePlanFormComponent},
+  {path: 'balancePlanes-historico', component: BalancePlanHistoricoComponent},
   {path: '**', component: HomeComponent}
 ];
 

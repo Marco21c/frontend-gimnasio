@@ -29,7 +29,7 @@ export class PlanComponent implements OnInit {
           this.plan.descripcion = p.descripcion.split(".").filter((i:any) => i != "");
           this.planes.push(this.plan);
         });
-        console.log(this.planes);
+        this.planes.sort(( a, b ) => { return a.precio - b.precio });
       },
       error=>{
 

@@ -51,11 +51,11 @@ export class RegistroAlumnosFormComponent implements OnInit {
   public guardarAlumno() {
     this.usuarioServicio.createUserAlumno(mapAlumnoToDTO(this.alumno)).subscribe(
       (result: any) => {
+        this.toastrService.success(result.message, "Alumno guardado", {positionClass: 'toast-top-right', timeOut: 1000});
         if (this.enviarCred) {
           let pass = this.alumno.user.password;
           this.alumnoService.enviarCredenciales(result.userId, pass).subscribe(
             result => {
-              this.toastrService.success(result.message, "Alumno guardado", {positionClass: 'toast-top-right', timeOut: 1000});
               this.toastrService.info(result.message, "Credenciales enviadas", {positionClass: 'toast-top-right', timeOut: 1000});
             },
             error => {

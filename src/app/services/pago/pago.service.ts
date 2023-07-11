@@ -10,7 +10,7 @@ export class PagoService {
 
   urlBase: string;
   constructor(private _http: HttpClient) {
-    this.urlBase = "http://localhost:3000/api/pago";
+    this.urlBase = "http://54.146.107.215:3000/api/pago";
   }
 
 
@@ -61,7 +61,7 @@ export class PagoService {
   }
   public enviarFacturaPago(idPago: number): Observable<any> {
     const headers = new HttpHeaders().set('Content-Type', 'application/json');
-    return this._http.post("http://localhost:3000/api/admin/pago/" + idPago, { headers: headers });
+    return this._http.post("http://54.146.107.215:3000/api/admin/pago/" + idPago, { headers: headers });
   }
   public getPagosFecha(fechaDesde: string, fechaHasta: string): Observable<any> {
     const headers = new HttpHeaders().set('Content-Type', 'application/json');
