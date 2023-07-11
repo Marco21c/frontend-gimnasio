@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ToastrService } from 'ngx-toastr';
 import { AnunciosService } from 'src/app/services/anuncio/anuncios.service';
 
 @Component({
@@ -12,32 +12,37 @@ export class AnunciosComponent implements OnInit {
   message!:string;
   imagenUrl!:string;
   anuncios:Array<any> = new Array<any>();
-  constructor(private anunciosService: AnunciosService, private router: Router,
-              private activatedRoute: ActivatedRoute) { }
+  mostrarLoader!: boolean;
+  
+  constructor(private anunciosService: AnunciosService, private toastrService: ToastrService) { }
 
   ngOnInit(): void {
     this.cargarAnuncios();
   }
 
   publicar(){
+    this.mostrarLoader = true;
     this.anunciosService.postearAnuncioFB(this.message).subscribe(
       result => {
-        console.log(result);
         location.reload();
+        this.mostrarLoader = false;
+        this.toastrService.success(result.message, "Publicación enviada", {positionClass: 'toast-top-right', timeOut: 1000});
       },
       error => {
-        console.log(error);
+        this.toastrService.error(error.error.error, "Error en el envío de la publicación", {positionClass: 'toast-top-right'});
       }
     );
   }
   publicarConImg(){
+    this.mostrarLoader = true;
     this.anunciosService.postearAnuncioImgFB(this.message, this.imagenUrl).subscribe(
       result => {
-        console.log(result);
-        location.reload();
+        this.cargarAnuncios;
+        this.mostrarLoader = false;
+        this.toastrService.success(result.message, "Publicación enviada", {positionClass: 'toast-top-right', timeOut: 1000}); 
       },
       error => {
-        console.log(error);
+        this.toastrService.error(error.error.error, "Error en el envío de la publicación", {positionClass: 'toast-top-right'});
       }
     );
   }
@@ -45,7 +50,6 @@ export class AnunciosComponent implements OnInit {
   cargarAnuncios(){
     this.anunciosService.getAnunciosFB().subscribe(
       result => {
-        console.log(result.data);
         this.anuncios = result.data;
       },
       error => {

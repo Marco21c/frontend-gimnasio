@@ -7,6 +7,7 @@ import { Pago } from 'src/app/models/pago/pago';
 import { AlumnoService } from 'src/app/services/alumno/alumno.service';
 import { InsumosService } from 'src/app/services/insumo/insumos.service';
 import { PagoService } from 'src/app/services/pago/pago.service';
+import {ToastrService} from "ngx-toastr";
 
 @Component({
   selector: 'app-insumos',
@@ -23,7 +24,7 @@ export class InsumosComponent implements OnInit {
 
   constructor(private insumosService: InsumosService, private router: Router,
     private activatedRoute: ActivatedRoute, private pagoService: PagoService,
-    private alumnoService: AlumnoService) { }
+    private alumnoService: AlumnoService, private toastrService: ToastrService) { }
 
   ngOnInit(): void {
     this.cargarInsumos();
@@ -56,12 +57,13 @@ export class InsumosComponent implements OnInit {
   }
   agregarAlCarrito(insumo: Insumo) {
     if (this.carrito.arrayCarrito.filter(item => item._id === insumo._id).length >= insumo.cantidad) {
-      alert("Ya no queda mas stock");
+      this.toastrService.error("Ya no queda más stock", "Error", { positionClass: 'toast-top-right', timeOut: 1000 });
       return;
     } else {
       this.carrito.arrayCarrito.push(insumo);
       this.carrito.precioTotal += insumo.precio;
       this.carrito.cantidad++;
+      this.toastrService.info("Insumo agregado al carrito", "Información", { positionClass: 'toast-top-right', timeOut: 1000 });
     }
 
   }
@@ -69,9 +71,10 @@ export class InsumosComponent implements OnInit {
     this.insumosService.eliminarInsumo(insumoId).subscribe(
       result => {
         this.cargarInsumos();
+        this.toastrService.info(result.message, "Insumo eliminado", { positionClass: 'toast-top-right', timeOut: 1000 });
       },
       error => {
-        console.log(error);
+        this.toastrService.error(error.error.error, "Error en la eliminación", {positionClass: 'toast-top-right'});
       }
     );
   }
@@ -80,16 +83,17 @@ export class InsumosComponent implements OnInit {
     this.pago.insumos = this.carrito.arrayCarrito;
     this.pagoService.crearPago(this.pago).subscribe(
       result => {
+        this.toastrService.success(result.message, "Pago guardado", {positionClass: 'toast-top-right', timeOut: 1000});
         this.actualizarCantidad();
         if (this.pago.medioPago == "efectivo" || this.pago.medioPago == "transferencia" ) {
           if (this.pago.alumno != null) {
             this.pagoService.enviarFacturaPago(result.idPago).subscribe(
               result => {
-                alert("se envia factura");
-                location.reload();
+                this.toastrService.info(result.message, "Factura enviada", {positionClass: 'toast-top-right', timeOut: 1000});
+                location.reload, 5000;
               },
               error => {
-                console.log(error);
+                this.toastrService.error(error.error.error, "Error en el envío de factura", {positionClass: 'toast-top-right'});
               }
             );
           }else{
@@ -100,7 +104,7 @@ export class InsumosComponent implements OnInit {
         }
       },
       error => {
-        console.log(error);
+        this.toastrService.error(error.error.error, "Error en el registro del pago", {positionClass: 'toast-top-right'});
       }
     );
 
@@ -117,7 +121,7 @@ export class InsumosComponent implements OnInit {
         location.reload();
       },
       error => {
-        console.log(error);
+        this.toastrService.error(error.error.error, "Error en mercadopago", {positionClass: 'toast-top-right'});
       }
     );
   }

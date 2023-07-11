@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { strict } from 'assert';
+import { ToastrService } from 'ngx-toastr';
 import { Alumno, mapAlumnoToDTO } from 'src/app/models/alumno/alumno';
 import { Plan } from 'src/app/models/plan/plan';
 import { Usuario } from 'src/app/models/usuario/usuario';
@@ -28,7 +29,7 @@ export class RegistroAlumnosFormComponent implements OnInit {
 
   constructor(private alumnoService: AlumnoService, private router: Router,
     private activatedRoute: ActivatedRoute, private planService: PlanService,
-    private usuarioServicio: UserService) {
+    private usuarioServicio: UserService, private toastrService: ToastrService) {
   }
 
   ngOnInit(): void {
@@ -41,7 +42,6 @@ export class RegistroAlumnosFormComponent implements OnInit {
         this.cargarAlumno(params['id']);
       }
     });
-    console.log(this.alumno)
   }
 
   mostrarCamposOpt() {
@@ -55,17 +55,18 @@ export class RegistroAlumnosFormComponent implements OnInit {
           let pass = this.alumno.user.password;
           this.alumnoService.enviarCredenciales(result.userId, pass).subscribe(
             result => {
-              alert("Credenciales enviadas");
+              this.toastrService.success(result.message, "Alumno guardado", {positionClass: 'toast-top-right', timeOut: 1000});
+              this.toastrService.info(result.message, "Credenciales enviadas", {positionClass: 'toast-top-right', timeOut: 1000});
             },
             error => {
-              console.log(error);
+              this.toastrService.error(error.error.error, "Error en el envío de credenciales", {positionClass: 'toast-top-right'});
             }
           );
         }
         this.router.navigate(["registroAlumnos"]);
       },
       error => {
-        console.log(error);
+        this.toastrService.error(error.error.error, "Error en el guardado", {positionClass: 'toast-top-right'});
       }
     );
   }
@@ -73,7 +74,8 @@ export class RegistroAlumnosFormComponent implements OnInit {
   cargarAlumno(id: string) {
     this.alumnoService.getAlumno(id).subscribe(
       result => {
-        console.log(result)
+        const fechaFormateada = new Date(result.fechaInscripcion).toISOString().substring(0, 10);
+        result.fechaInscripcion = fechaFormateada;
         this.alumno = result;
         this.alumno.plan != null ? this.alumno.plan = this.planes.find(item => item._id === this.alumno.plan._id)! : null;
       },
@@ -90,11 +92,11 @@ export class RegistroAlumnosFormComponent implements OnInit {
   modificarAlumno() {
     this.alumnoService.modificarAlumno(this.alumno).subscribe(
       result => {
-        console.log(result);
+        this.toastrService.success(result.message, "Alumno modificado", {positionClass: 'toast-top-right', timeOut: 1000});
         this.router.navigate(["registroAlumnos"]);
       },
       error => {
-        console.log(error);
+        this.toastrService.error(error.error.error, "Error en la modificacion", {positionClass: 'toast-top-right'});
       }
     );
   }
