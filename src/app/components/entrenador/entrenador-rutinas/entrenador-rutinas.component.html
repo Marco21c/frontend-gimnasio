@@ -3,6 +3,7 @@
   <h1 class="text-center m-5 p-3 display-4">Información de alumnos registrados</h1>
 
   <!-- FILTROS DE BÚSQUEDA -->
+  <h1 class="text-start m-2 display-5">Filtrar alumnos</h1>
   <form class="mb-4">
     <div class="row">
       <div class="col-md-3">
@@ -71,9 +72,12 @@
         </td>
         <td>{{ alumno.plan.nombre }}</td>
         <td>
-          <button type="button" class="btn btn-success"  [routerLink]="['/entrenador-rutina-form']">Agregar rutina</button>
-          <button type="button" class="btn btn-outline-info ms-2" *ngIf="alumno.rutinas.length!=0">Ver rutinas</button>
+          <button type="button" class="btn btn-success" [routerLink]="['/entrenador-rutina-form']">Agregar rutina</button>
+          <button type="button" class="btn btn-warning me-2 ms-2">Editar rutina</button>
+          <button type="button" class="btn btn-danger">Eliminar rutina</button>
+          <button type="button" class="btn btn-outline-info ms-2" *ngIf="alumno.rutinas.length != 0">Ver rutinas</button>
         </td>
+
       </tr>
       </tbody>
     </table>
