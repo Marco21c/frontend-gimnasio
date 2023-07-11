@@ -1,6 +1,5 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
-import { stringify } from 'querystring';
 import { AlumnoService } from 'src/app/services/alumno/alumno.service';
 declare var google: any;
 
