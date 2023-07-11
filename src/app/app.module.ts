@@ -43,6 +43,7 @@ import { ValidacionUrlDirective } from './directivas/validacion-url.directive';
 import {BrowserAnimationsModule} from "@angular/platform-browser/animations";
 import {ToastrModule} from "ngx-toastr";
 import { ValidacionLetrasDirective } from './directivas/validacion-letras.directive';
+import { AlumnoPublicacionesComponent } from './components/alumno/alumno-publicaciones/alumno-publicaciones.component';
 import { EntrenadorRutinasComponent } from './components/entrenador/entrenador-rutinas/entrenador-rutinas.component';
 import { EntrenadorRutinasFormComponent } from './components/entrenador/entrenador-rutinas-form/entrenador-rutinas-form.component';
 
@@ -85,6 +86,8 @@ import { EntrenadorRutinasFormComponent } from './components/entrenador/entrenad
     ValidacionLetrasDirective,
     EntrenadorRutinasComponent,
     EntrenadorRutinasFormComponent
+    ValidacionLetrasDirective,
+    AlumnoPublicacionesComponent
   ],
   imports: [
     BrowserModule,

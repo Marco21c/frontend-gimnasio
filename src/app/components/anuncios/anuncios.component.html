@@ -68,7 +68,9 @@
             </div>
         </div>
     </div>
-
+    <div class="loader-overlay" *ngIf="mostrarLoader">
+        <div class="loader"><img *ngIf="mostrarLoader" src="../../../assets/animate/svg-loaders/oval.svg" alt="" class="loader"></div>
+      </div>
     <div class="container-fluid">
         <div class="container">
             <p class="fs-3">ANUNCIOS YA PUBLICADOS</p>

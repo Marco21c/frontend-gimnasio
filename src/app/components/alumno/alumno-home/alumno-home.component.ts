@@ -38,4 +38,5 @@ export class AlumnoHomeComponent implements OnInit {
   editarDatosPersonales() {
     this.router.navigate(['alumno-perfil-editar']);
   }
+
 }

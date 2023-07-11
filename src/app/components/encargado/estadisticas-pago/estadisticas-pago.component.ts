@@ -16,6 +16,8 @@ export class EstadisticasPagoComponent implements OnInit {
   fechaHasta!: string;
   fechaHoy!: string;
   distribucion!: any;
+  recaudadoInsumos!: number;
+  recaudadoPlanes!: number;
 
   constructor(private pagoService: PagoService, private router: Router) {
     const today = new Date();
@@ -29,6 +31,7 @@ export class EstadisticasPagoComponent implements OnInit {
     this.cargarPagos();
     google.charts.load('current', { 'packages': ['corechart'] });
     google.charts.setOnLoadCallback(this.drawChart.bind(this));
+    google.charts.setOnLoadCallback(this.drawChart2.bind(this));
   }
 
   drawChart = () => {
@@ -50,7 +53,23 @@ export class EstadisticasPagoComponent implements OnInit {
     var chart = new google.visualization.PieChart(document.getElementById('chart_div'));
     chart.draw(data, options);
   }
+  drawChart2() {
+    var data = google.visualization.arrayToDataTable([
+      ['TipoIngreso', 'Total'],
+      ['Planes', this.recaudadoPlanes],
+      ['Insumos', this.recaudadoInsumos]
+    ]);
 
+    var options = {
+      title: 'Tipo de ingresos',
+      pieHole: 0.4,
+      'width': 400,
+      'height': 300
+    };
+
+    var chart = new google.visualization.PieChart(document.getElementById('donutchart'));
+    chart.draw(data, options);
+  }
   cargarDatosGC() {
     let listaListas = [];
     for (let i = 0; i < this.distribucion.length; i++) {
@@ -67,7 +86,9 @@ export class EstadisticasPagoComponent implements OnInit {
       result => {
         this.pagos = result;
         this.distribucion = this.calcularDistribucion();
+        this.calcularIngresosPorTipo();
         google.charts.setOnLoadCallback(this.drawChart.bind(this));
+        google.charts.setOnLoadCallback(this.drawChart2.bind(this));
       },
       error => {
         console.log(error);
@@ -84,7 +105,9 @@ export class EstadisticasPagoComponent implements OnInit {
       result => {
         this.pagos = result;
         this.distribucion = this.calcularDistribucion();
+        this.calcularIngresosPorTipo();
         google.charts.setOnLoadCallback(this.drawChart.bind(this));
+        google.charts.setOnLoadCallback(this.drawChart2.bind(this));
       },
       error => {
         console.log(error);
@@ -111,5 +134,18 @@ export class EstadisticasPagoComponent implements OnInit {
     const montoTotal = this.pagos.reduce((acumulador, pago) => acumulador + pago.total, 0);
     const montoPromedio = montoTotal / this.pagos.length;
     return montoPromedio;
+  }
+  calcularIngresosPorTipo() {
+    var insumos;
+    var planes;
+    
+    insumos = this.pagos.filter((pago: any) => pago.plan == null);
+    this.recaudadoInsumos = insumos.reduce((acumulador: any, pago: any) => acumulador + pago.total, 0);
+    planes = this.pagos.filter((pago: any) => pago.plan != null);
+    this.recaudadoPlanes = planes.reduce((acumulador: any, pago: any) => acumulador + pago.total, 0);
+    console.log(insumos)
+    console.log(planes)
+    console.log(this.recaudadoInsumos)
+    console.log(this.recaudadoPlanes)
   }
 }

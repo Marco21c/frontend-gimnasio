@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
+import { ToastrService } from 'ngx-toastr';
 import { Alumno } from 'src/app/models/alumno/alumno';
 import { Pago } from 'src/app/models/pago/pago';
 import { Plan } from 'src/app/models/plan/plan';
@@ -20,7 +21,7 @@ export class PagoComponent implements OnInit {
   pagos: Array<Pago> = new Array<Pago>();
 
   constructor(private alumnoService: AlumnoService, private planService: PlanService,
-    private pagoService: PagoService, private router: Router) { }
+    private pagoService: PagoService, private router: Router,private toastrService: ToastrService) { }
 
   ngOnInit(): void {
     this.cargarAlumnos();
@@ -52,7 +53,6 @@ export class PagoComponent implements OnInit {
     this.pagoService.getPagosFiltro("plan").subscribe(
       result => {
         this.pagos = result;
-        console.log(this.pagos);
       },
       error => {
         console.log(error);
@@ -65,17 +65,18 @@ export class PagoComponent implements OnInit {
   pagarPlan() {
     this.pagoService.crearPago(this.pago).subscribe(
       result => {
-        console.log(result);
+        this.toastrService.success(result.message, "Pago creado", {positionClass: 'toast-top-right', timeOut: 1000});
         if (this.pago.medioPago == "efectivo" || this.pago.medioPago == "transferencia") {
           this.pagoService.enviarFacturaPago(result.idPago).subscribe(
             result => {
-              console.log(result);
+              location.reload()
+              this.toastrService.info(result.message, "Factura enviada", {positionClass: 'toast-top-right', timeOut: 1000});
             },
             error => {
-              console.log(error);
+              location.reload()
+              this.toastrService.error(error.error.error, "Error en el envío de factura", {positionClass: 'toast-top-right'});
             }
           );
-          location.reload();
         } else {
           this.pagoService.checkout(this.pago).subscribe(
             (result: any) => {
@@ -92,7 +93,7 @@ export class PagoComponent implements OnInit {
           }
         },
         error => {
-          console.log(error);
+          this.toastrService.error(error.error.error, "Error en el registro del pago", {positionClass: 'toast-top-right'});
         }
     );
   }

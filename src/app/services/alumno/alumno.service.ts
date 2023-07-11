@@ -2,6 +2,7 @@ import {HttpClient, HttpHeaders, HttpParams} from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { Alumno } from 'src/app/models/alumno/alumno';
+import { Publicacion } from 'src/app/models/publicacion/publicacion';
 
 @Injectable({
   providedIn: 'root'
@@ -40,6 +41,14 @@ export class AlumnoService {
 
   public getRutinas(idAlumno: any): Observable<any> {
     return this._http.get(this.urlBase+'/'+idAlumno+'/rutinas');
+  }
+  public getMisPublicaciones(idAlumno: any): Observable<any> {
+    return this._http.get(this.urlBase+'/'+idAlumno+'/publicaciones');
+  }
+  public nuevaPublicacion(idAlumno:any,publicacion:Publicacion): Observable<any> {
+    const headers = new HttpHeaders().set('Content-Type', 'application/json');
+    const body = JSON.stringify(publicacion);
+    return this._http.put(this.urlBase + "/" + idAlumno + "/publicacion/registrar", body, { headers: headers });
   }
 
   public getPagosRealizados(idAlumno: any): Observable<any> {
@@ -80,5 +89,9 @@ export class AlumnoService {
   }
   public verificarDni(dni:string): Observable<any> {
     return this._http.get(this.urlBase + "/dni/" + dni);
+  }
+  public getInscripPorMes(): Observable<any> {
+    const headers = new HttpHeaders().set('Content-Type', 'application/json');
+    return this._http.get(this.urlBase + "/ingresos/mes");
   }
 }
