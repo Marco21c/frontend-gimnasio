@@ -37,5 +37,7 @@ export class AlumnoHomeComponent implements OnInit {
   editarDatosPersonales() {
     this.router.navigate(['alumno-perfil-editar']);
   }
-
+  controlPeso(){
+    this.router.navigate(['alumno-control-peso']);
+  }
 }

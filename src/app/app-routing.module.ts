@@ -27,6 +27,7 @@ import {AlumnoPagoCuotasComponent} from "./components/alumno/alumno-pago-cuotas/
 import { GenerarRutinaComponent } from './components/generar-rutina/generar-rutina.component';
 import {AlumnoFormModificarComponent} from "./components/alumno/alumno-form-modificar/alumno-form-modificar.component";
 import { AlumnoPublicacionesComponent } from './components/alumno/alumno-publicaciones/alumno-publicaciones.component';
+import { AlumnoControlPesoComponent } from './components/alumno/alumno-control-peso/alumno-control-peso.component';
 
 const routes: Routes = [
   {path: 'home', component: HomeComponent},
@@ -56,6 +57,7 @@ const routes: Routes = [
   {path: 'alumno-pagos', component: AlumnoPagoCuotasComponent},
   {path: 'generar-rutina', component: GenerarRutinaComponent},
   {path: 'alumno-publicaciones', component:AlumnoPublicacionesComponent},
+  {path: 'alumno-control-peso',component:AlumnoControlPesoComponent},
   {path: '**', component: HomeComponent}];
 
 @NgModule({

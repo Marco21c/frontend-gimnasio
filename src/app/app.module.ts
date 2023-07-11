@@ -44,6 +44,7 @@ import {BrowserAnimationsModule} from "@angular/platform-browser/animations";
 import {ToastrModule} from "ngx-toastr";
 import { ValidacionLetrasDirective } from './directivas/validacion-letras.directive';
 import { AlumnoPublicacionesComponent } from './components/alumno/alumno-publicaciones/alumno-publicaciones.component';
+import { AlumnoControlPesoComponent } from './components/alumno/alumno-control-peso/alumno-control-peso.component';
 
 @NgModule({
   declarations: [
@@ -82,7 +83,8 @@ import { AlumnoPublicacionesComponent } from './components/alumno/alumno-publica
     ValidacionFechaNacimientoDirective,
     ValidacionUrlDirective,
     ValidacionLetrasDirective,
-    AlumnoPublicacionesComponent
+    AlumnoPublicacionesComponent,
+    AlumnoControlPesoComponent
   ],
   imports: [
     BrowserModule,
