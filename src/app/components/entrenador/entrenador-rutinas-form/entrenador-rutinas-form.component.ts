@@ -17,6 +17,8 @@ export class EntrenadorRutinasFormComponent implements OnInit {
   ejercicioSeleccionado!: Ejercicio;
   ejercicioSeleccionadoOriginal!: Ejercicio;
   ejercicios!: Array<Ejercicio>;
+  rutinas!: Array<Rutina>;
+  mostrarHistorial: boolean = false;
 
   constructor(
               private router: Router,
@@ -29,9 +31,11 @@ export class EntrenadorRutinasFormComponent implements OnInit {
     this.ejercicioNuevo = new Ejercicio();
     this.ejercicioSeleccionado = new Ejercicio();
     this.ejercicioSeleccionadoOriginal = new Ejercicio();
+    this.rutinas = new Array<Rutina>();
   }
 
   ngOnInit(): void {
+    this.getRutinas(sessionStorage.getItem("userid"));
     this.activatedRoute.queryParams.subscribe(params => {
       this.alumnoId = params['alumnoId'];
     });
@@ -81,4 +85,24 @@ export class EntrenadorRutinasFormComponent implements OnInit {
     });
   }
 
+  getRutinas(idEntrenador: any) {
+    this.entrenadorService.obtenerRutinasAsociadasAlEntrenador(idEntrenador).subscribe({
+      next: result => {
+        let rutina = new Rutina();
+        this.rutinas = new Array<Rutina>();
+        result.rutinas.forEach((r: any) => {
+          Object.assign(rutina, r);
+          this.rutinas.push(rutina);
+          rutina = new Rutina();
+        });
+      },
+      error: err => {
+        this.toastrService.error(err.error.msg, "Error al obtener las rutinas", {positionClass: 'toast-top-right'});
+      }
+    });
+  }
+
+  mostrarHistorialClick() {
+    this.mostrarHistorial = !this.mostrarHistorial;
+  }
 }
