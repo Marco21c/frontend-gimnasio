@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
+import { ToastrService } from 'ngx-toastr';
 import { Alumno } from 'src/app/models/alumno/alumno';
 import { AlumnoService } from 'src/app/services/alumno/alumno.service';
 
@@ -12,7 +13,7 @@ export class RegistroAlumnosComponent implements OnInit {
 
   alumnoAEliminar!:Alumno;
   alumnos!:Array<any>;
-  constructor(private alumnoService:AlumnoService, private router: Router) { }
+  constructor(private alumnoService:AlumnoService, private router: Router,private toastrService: ToastrService) { }
 
   ngOnInit(): void {
     this.alumnoAEliminar = new Alumno();
@@ -27,7 +28,6 @@ export class RegistroAlumnosComponent implements OnInit {
     this.alumnoService.getAlumnos().subscribe(
       result=>{
         this.alumnos = result;
-        console.log(this.alumnos);
         },
       error=>{
         console.log(error);
@@ -42,6 +42,7 @@ export class RegistroAlumnosComponent implements OnInit {
     this.alumnoService.eliminarAlumno(id).subscribe(
       result=>{
         this.listarAlumnos();
+        this.toastrService.info(result.message, "Alumno eliminado", {positionClass: 'toast-top-right', timeOut: 1000});
         },
       error=>{
         console.log(error);
