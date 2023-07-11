@@ -21,7 +21,7 @@ export class EntrenadorService {
     return this._http.get(this.urlBase + id + "/rutinas", {});
   }
 
-  public getAlumnos(dni: any, plan: any, apellido: any, nombre: any, email: any): Observable<any> {
+  public getAlumnos(dni: string, plan: string, apellidos: string, nombres: string, email: string): Observable<any> {
     let params = new HttpParams();
 
     if (dni) {
@@ -32,18 +32,17 @@ export class EntrenadorService {
       params = params.set('plan', plan);
     }
 
-    if (apellido) {
-      params = params.set('apellido', apellido);
+    if (apellidos) {
+      params = params.set('apellidos', apellidos);
     }
 
-    if (nombre) {
-      params = params.set('nombre', nombre);
+    if (nombres) {
+      params = params.set('nombres', nombres);
     }
 
     if (email) {
       params = params.set('email', email);
     }
-
     return this._http.get('http://localhost:3000/api/alumno/', {params: params});
   }
 

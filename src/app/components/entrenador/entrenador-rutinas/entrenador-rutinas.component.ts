@@ -12,37 +12,26 @@ export class EntrenadorRutinasComponent implements OnInit {
 
   planes = ["Gold","Libre","3 dias"];
   alumnos!: Array<Alumno>;
-
-  dni!: any;
-  plan!: any;
-  apellido!: any;
-  nombre!: any;
-  email!: any;
-
+  dni!: string;
+  plan!: string;
+  apellidos!: string;
+  nombres!: string;
+  email!: string;
 
   constructor(
     private entrenadorService: EntrenadorService,
     private toastrService: ToastrService
 
-  ) { }
-
-  ngOnInit(): void {
-  this.getRutinas(sessionStorage.getItem("userid"));
-  this.getAlumnos();
+  ) {
+    this.alumnos = new Array<Alumno>();
   }
 
-  getRutinas(idEntrenador: any) {
-    this.entrenadorService.obtenerRutinasAsociadasAlEntrenador(idEntrenador).subscribe({
-      next: result => {
-      // console.log(result);
-      },error: err =>{
-        this.toastrService.error(err.error.msg, "Error al obtener las rutinas", {positionClass: 'toast-top-right'});
-      }
-    });
+  ngOnInit(): void {
+    this.getAlumnos();
   }
 
   getAlumnos() {
-    this.entrenadorService.getAlumnos(this.dni, this.plan, this.apellido, this.nombre, this.email).subscribe({
+    this.entrenadorService.getAlumnos(this.dni, this.plan, this.apellidos, this.nombres, this.email).subscribe({
       next: result => {
         let alumno = new Alumno();
         this.alumnos = new Array<Alumno>();
@@ -55,5 +44,14 @@ export class EntrenadorRutinasComponent implements OnInit {
         this.toastrService.error(err.error.msg, "Error al obtener los alumnos", {positionClass: 'toast-top-right'});
       }
     });
+  }
+
+  limpiarFiltros() {
+    this.dni = '';
+    this.apellidos = '';
+    this.nombres = '';
+    this.email = '';
+    this.plan = '';
+    this.getAlumnos();
   }
 }
