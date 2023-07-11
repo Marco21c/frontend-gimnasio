@@ -24,27 +24,30 @@ import {AlumnoHomeComponent} from "./components/alumno/alumno-home/alumno-home.c
 import {AlumnoAsistenciasComponent} from "./components/alumno/alumno-asistencias/alumno-asistencias.component";
 import {AlumnoRutinasComponent} from "./components/alumno/alumno-rutinas/alumno-rutinas.component";
 import {AlumnoPagoCuotasComponent} from "./components/alumno/alumno-pago-cuotas/alumno-pago-cuotas.component";
-import { GenerarRutinaComponent } from './components/generar-rutina/generar-rutina.component';
 import {AlumnoFormModificarComponent} from "./components/alumno/alumno-form-modificar/alumno-form-modificar.component";
 import { AlumnoPublicacionesComponent } from './components/alumno/alumno-publicaciones/alumno-publicaciones.component';
+import {EntrenadorRutinasComponent} from "./components/entrenador/entrenador-rutinas/entrenador-rutinas.component";
+import {
+  EntrenadorRutinasFormComponent
+} from "./components/entrenador/entrenador-rutinas-form/entrenador-rutinas-form.component";
 
 const routes: Routes = [
   {path: 'home', component: HomeComponent},
   {path: 'contacto', component: ContactoComponent},
   {path: 'instalaciones', component: InstalacionesComponent},
-  {path: 'login', component: LoginComponent}, 
-  {path: 'plan', component: PlanComponent}, 
-  {path: 'perfil', component: PerfilComponent}, 
-  {path: 'registroAlumnos', component: RegistroAlumnosComponent}, 
-  {path: 'registroAlumnos-Form/:id', component: RegistroAlumnosFormComponent}, 
-  {path: 'anuncios', component: AnunciosComponent}, 
-  {path: 'insumos', component: InsumosComponent}, 
-  {path: 'insumos-form/:id', component: InsumosFormComponent}, 
-  {path: 'insumos-ventas', component: InsumosVentasComponent}, 
+  {path: 'login', component: LoginComponent},
+  {path: 'plan', component: PlanComponent},
+  {path: 'perfil', component: PerfilComponent},
+  {path: 'registroAlumnos', component: RegistroAlumnosComponent},
+  {path: 'registroAlumnos-Form/:id', component: RegistroAlumnosFormComponent},
+  {path: 'anuncios', component: AnunciosComponent},
+  {path: 'insumos', component: InsumosComponent},
+  {path: 'insumos-form/:id', component: InsumosFormComponent},
+  {path: 'insumos-ventas', component: InsumosVentasComponent},
   {path: 'pago', component: PagoComponent},
   {path: 'factura', component: FacturaComponent},
-  {path: 'estadisticas', component: EstadisticasComponent},  
-  {path: 'estadisticas-pago', component: EstadisticasPagoComponent},  
+  {path: 'estadisticas', component: EstadisticasComponent},
+  {path: 'estadisticas-pago', component: EstadisticasPagoComponent},
   {path: 'estadisticas-ingreso', component: EstadisticasIngresoComponent},
   {path: 'estadisticas-asistencia', component: EstadisticasAsistenciaComponent},
   {path: 'estadisticas-cuota', component: EstadisticasCuotaComponent},
@@ -54,9 +57,11 @@ const routes: Routes = [
   {path: 'alumno-asistencias', component: AlumnoAsistenciasComponent},
   {path: 'alumno-rutinas', component: AlumnoRutinasComponent},
   {path: 'alumno-pagos', component: AlumnoPagoCuotasComponent},
-  {path: 'generar-rutina', component: GenerarRutinaComponent},
   {path: 'alumno-publicaciones', component:AlumnoPublicacionesComponent},
-  {path: '**', component: HomeComponent}];
+  {path: 'entrenador-generar-rutina', component: EntrenadorRutinasComponent},
+  {path: 'entrenador-rutina-form', component: EntrenadorRutinasFormComponent},
+  {path: '**', component: HomeComponent}
+];
 
 @NgModule({
   imports: [RouterModule.forRoot(routes)],

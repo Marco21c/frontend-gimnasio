@@ -38,9 +38,9 @@
             <li><a class="dropdown-item" [routerLink]="['login']" (click)="logout()">Logout</a></li>
           </ul>
           <ul class="dropdown-menu dropdown-menu-dark" *ngIf="loginService.userRolLogged() == 'ENTRENADOR'">
-            <li><a class="dropdown-item active" [routerLink]="['perfil']">Perfil</a></li>
-            <li><a class="dropdown-item" href="#">Ver alumnos</a></li>
-            <li><a class="dropdown-item" [routerLink]="['generar-rutina']">Generar rutinas</a></li>
+<!--            <li><a class="dropdown-item active" [routerLink]="['perfil']">Perfil</a></li>-->
+<!--            <li><a class="dropdown-item" href="#">Ver alumnos</a></li>-->
+            <li><a class="dropdown-item" [routerLink]="['entrenador-generar-rutina']">Generar rutinas</a></li>
             <li><hr class="dropdown-divider"></li>
             <li><a class="dropdown-item" [routerLink]="['login']" (click)="logout()">Logout</a></li>
           </ul>
