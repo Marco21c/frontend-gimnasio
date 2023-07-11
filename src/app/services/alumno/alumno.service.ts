@@ -94,4 +94,15 @@ export class AlumnoService {
     const headers = new HttpHeaders().set('Content-Type', 'application/json');
     return this._http.get(this.urlBase + "/ingresos/mes");
   }
+  public calcularIMC(altura:any,peso:any): Observable<any> {
+    const httpOptions = {
+      headers: new HttpHeaders({
+      'X-RapidAPI-Host': 'bmi-calculator6.p.rapidapi.com',
+      'X-RapidAPI-Key': 'c3195fe6f8mshf8ea4faeaf8f8bbp1766c1jsnf4c0e1cf59cc',
+      })
+    }
+    
+    return this._http.get("https://bmi-calculator6.p.rapidapi.com/bmi?height="+altura+"&weight="+peso+"&system=metric",httpOptions);
+  }
+
 }

@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { ToastrService } from 'ngx-toastr';
 import { Publicacion } from 'src/app/models/publicacion/publicacion';
 import { AlumnoService } from 'src/app/services/alumno/alumno.service';
 
@@ -11,7 +12,7 @@ export class AlumnoPublicacionesComponent implements OnInit {
   publicacion!:Publicacion;
   publicaciones!: Array<Publicacion>;
   totalPublicaciones!: Number;
-  constructor(private alumnoService:AlumnoService) { 
+  constructor(private alumnoService:AlumnoService,private toastrService: ToastrService) { 
     this.publicacion = new Publicacion();
   }
 
@@ -20,29 +21,22 @@ export class AlumnoPublicacionesComponent implements OnInit {
   }
   
   agregarPublicacion(){
-     this.alumnoService.nuevaPublicacion(sessionStorage.getItem("userid"),this.publicacion).subscribe(
-      result=>{
+     this.alumnoService.nuevaPublicacion(sessionStorage.getItem("userid"),this.publicacion).subscribe({
+      next: result=>{
          console.log(result);
          window.location.reload();
+         this.toastrService.info(result.message, "Se agrego la publicacion", {positionClass: 'toast-top-right'});
       },
-      error=>{
+      error: err =>{
+        this.toastrService.error(err.error.msg, "Error al generar publicacion", {positionClass: 'toast-top-right'});
 
       }
-     )
+    })
   }
-  verTodasPublicaciones(){
-    this.alumnoService.getAlumnos().subscribe(
-      result=>{
-        console.log(result);
-      },
-      error=>{
-
-      }
-    )
-  }
+  
   verMisPublicaciones(){
-    this.alumnoService.getMisPublicaciones(sessionStorage.getItem("userid")).subscribe(
-      result=>{
+    this.alumnoService.getMisPublicaciones(sessionStorage.getItem("userid")).subscribe({
+      next : result=>{
         console.log(result)
         this.totalPublicaciones = result.total;
         let publicaci = new Publicacion();
@@ -54,10 +48,10 @@ export class AlumnoPublicacionesComponent implements OnInit {
         });
         this.publicaciones = this.publicaciones.reverse();
      },
-     error=>{
-          console.log(error);
-     }
-    )
+     error: err=>{
+      this.toastrService.error(err.error.msg, "Error al obtener publicaciones", {positionClass: 'toast-top-right'});
+    }
+  })
   }
 
 }
