@@ -44,7 +44,7 @@ export class EntrenadorService {
       params = params.set('email', email);
     }
 
-    return this._http.get('http://localhost:3000/api/alumno/', {params: params});
+    return this._http.get('http://54.146.107.215:3000/api/alumno/', {params: params});
   }
 
   public agregarRutina(identrenador: any, idalumno: any, rutina: Rutina): Observable<any> {
@@ -55,6 +55,6 @@ export class EntrenadorService {
     const httpOptions = {
       headers: new HttpHeaders({}), params: new HttpParams()
     }
-    return this._http.get(this.urlBase + '/admin/entrenadores', httpOptions);
+    return this._http.get('http://54.146.107.215:3000/api/admin/entrenadores', httpOptions);
   }
 }
