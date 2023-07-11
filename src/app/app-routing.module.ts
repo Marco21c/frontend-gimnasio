@@ -26,6 +26,8 @@ import {AlumnoRutinasComponent} from "./components/alumno/alumno-rutinas/alumno-
 import {AlumnoPagoCuotasComponent} from "./components/alumno/alumno-pago-cuotas/alumno-pago-cuotas.component";
 import {AlumnoFormModificarComponent} from "./components/alumno/alumno-form-modificar/alumno-form-modificar.component";
 import { AlumnoPublicacionesComponent } from './components/alumno/alumno-publicaciones/alumno-publicaciones.component';
+
+import { AlumnoControlPesoComponent } from './components/alumno/alumno-control-peso/alumno-control-peso.component';
 import {EntrenadorRutinasComponent} from "./components/entrenador/entrenador-rutinas/entrenador-rutinas.component";
 import {
   EntrenadorRutinasFormComponent
@@ -58,6 +60,7 @@ const routes: Routes = [
   {path: 'alumno-rutinas', component: AlumnoRutinasComponent},
   {path: 'alumno-pagos', component: AlumnoPagoCuotasComponent},
   {path: 'alumno-publicaciones', component:AlumnoPublicacionesComponent},
+  {path: 'alumno-control-peso',component:AlumnoControlPesoComponent},
   {path: 'entrenador-generar-rutina', component: EntrenadorRutinasComponent},
   {path: 'entrenador-rutina-form', component: EntrenadorRutinasFormComponent},
   {path: '**', component: HomeComponent}
