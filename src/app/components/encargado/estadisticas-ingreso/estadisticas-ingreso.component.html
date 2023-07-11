@@ -85,6 +85,13 @@
       </div>
     </div>
     <div class="col-11 contenido">
+      <p class="fs-3" style="padding-left: 1rem;">TOTAL DE INGRESOS POR AÑO</p>
+      <div class="col">
+        <div id="chart_ingresos" class="chart-container" style="height: 25rem;"></div>
+      </div>
+      <div class="loader-overlay" *ngIf="mostrarLoader">
+        <div class="loader"><img *ngIf="mostrarLoader" src="../../../assets/animate/svg-loaders/ball-triangle.svg" alt="" class="loader"></div>
+      </div>
     </div>
   </div>
 </div>
