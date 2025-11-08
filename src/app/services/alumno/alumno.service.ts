@@ -12,7 +12,7 @@ export class AlumnoService {
   urlBase: string;
 
   constructor(private _http: HttpClient) {
-    this.urlBase = "http://54.146.107.215:3000/api/alumno";
+    this.urlBase = "https://backend-gimnasio-arnm.onrender.com/api/alumno";
   }
 
   /**

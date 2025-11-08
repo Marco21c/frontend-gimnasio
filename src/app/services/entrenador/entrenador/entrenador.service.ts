@@ -8,7 +8,7 @@ import {Rutina} from "../../../models/rutina/rutina";
 })
 export class EntrenadorService {
   
-  urlBase: string = 'http://54.146.107.215:3000/api/entrenador/';
+  urlBase: string = 'https://backend-gimnasio-arnm.onrender.com/api/entrenador/';
 
   constructor(private _http: HttpClient) {
   }

@@ -9,7 +9,7 @@ import { Observable } from 'rxjs';
 export class LoginService {
   hostBase: string;
   constructor(private _http: HttpClient) {
-    this.hostBase = "http://54.146.107.215:3000/api/user/";
+    this.hostBase = "https://backend-gimnasio-arnm.onrender.com/api/user/";
   }
   public login(username: string, password: string): Observable<any> {
     const httpOption = {

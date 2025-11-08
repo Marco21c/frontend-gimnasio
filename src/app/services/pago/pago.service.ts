@@ -10,7 +10,7 @@ export class PagoService {
 
   urlBase: string;
   constructor(private _http: HttpClient) {
-    this.urlBase = "http://54.146.107.215:3000/api/pago";
+    this.urlBase = "https://backend-gimnasio-arnm.onrender.com/api/pago";
   }
 
 

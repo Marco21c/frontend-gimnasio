@@ -7,7 +7,7 @@ import { Observable } from 'rxjs';
 })
 export class EjercicioService {
 
-  urlBase: string = 'http://54.146.107.215:3000/api';
+  urlBase: string = 'https://backend-gimnasio-arnm.onrender.com/api';
 
   constructor(private _http: HttpClient) { }
 

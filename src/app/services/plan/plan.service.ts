@@ -10,7 +10,7 @@ export class PlanService {
 
   hostBase: string;
   constructor(private _http: HttpClient) {
-    this.hostBase = "http://54.146.107.215:3000/api/encargado/plan";
+    this.hostBase = "https://backend-gimnasio-arnm.onrender.com/api/encargado/plan";
   }
 
   public getPlanes(): Observable<any> {
