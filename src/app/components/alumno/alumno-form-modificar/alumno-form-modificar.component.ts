@@ -2,7 +2,7 @@ import {Component, OnInit} from '@angular/core';
 import {Alumno} from "../../../models/alumno/alumno";
 import {AlumnoService} from "../../../services/alumno/alumno.service";
 import {Router} from "@angular/router";
-import {FormBuilder, FormControl, FormGroup, Validators} from "@angular/forms";
+import {UntypedFormBuilder, UntypedFormControl, UntypedFormGroup, Validators} from "@angular/forms";
 import {ToastrService} from "ngx-toastr";
 
 @Component({
@@ -12,18 +12,18 @@ import {ToastrService} from "ngx-toastr";
 })
 export class AlumnoFormModificarComponent implements OnInit {
   alumno!: Alumno;
-  alumnoForm: FormGroup;
+  alumnoForm: UntypedFormGroup;
 
   constructor(private alumnoService: AlumnoService,
               private router: Router,
-              private formBuilder:FormBuilder,
+              private formBuilder:UntypedFormBuilder,
               private toastrService: ToastrService) {
     this.alumno = new Alumno();
 
     this.alumnoForm = this.formBuilder.group({
-          nombre  : new FormControl('', [Validators.required, Validators.minLength(3), Validators.pattern("^[a-zA-Z\s]+$")]),
-          apellido: new FormControl('', [Validators.required, Validators.minLength(3)]),
-          dni: new FormControl('', [Validators.required, Validators.minLength(7)]),
+          nombre  : new UntypedFormControl('', [Validators.required, Validators.minLength(3), Validators.pattern("^[a-zA-Z\s]+$")]),
+          apellido: new UntypedFormControl('', [Validators.required, Validators.minLength(3)]),
+          dni: new UntypedFormControl('', [Validators.required, Validators.minLength(7)]),
       });
   }
 
