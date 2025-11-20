@@ -1,5 +1,4 @@
 import { Component, OnInit } from '@angular/core';
-import { error } from 'console';
 import { Plan } from 'src/app/models/plan/plan';
 import { PlanService } from 'src/app/services/plan/plan.service';
 

@@ -1,6 +1,5 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
-import { resolve } from 'dns';
 import { ToastrService } from 'ngx-toastr';
 import { HistoricoPlanes } from 'src/app/models/historico/historico-planes';
 import { Plan } from 'src/app/models/plan/plan';

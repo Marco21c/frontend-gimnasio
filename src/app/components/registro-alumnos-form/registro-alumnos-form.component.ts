@@ -1,10 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { strict } from 'assert';
 import { ToastrService } from 'ngx-toastr';
 import { Alumno, mapAlumnoToDTO } from 'src/app/models/alumno/alumno';
 import { Plan } from 'src/app/models/plan/plan';
-import { Usuario } from 'src/app/models/usuario/usuario';
 import { AlumnoService } from 'src/app/services/alumno/alumno.service';
 import { PlanService } from 'src/app/services/plan/plan.service';
 import { UserService } from 'src/app/services/user/user.service';

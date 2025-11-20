@@ -26,7 +26,6 @@ import {AlumnoRutinasComponent} from "./components/alumno/alumno-rutinas/alumno-
 import {AlumnoPagoCuotasComponent} from "./components/alumno/alumno-pago-cuotas/alumno-pago-cuotas.component";
 import {AlumnoFormModificarComponent} from "./components/alumno/alumno-form-modificar/alumno-form-modificar.component";
 import { AlumnoPublicacionesComponent } from './components/alumno/alumno-publicaciones/alumno-publicaciones.component';
-
 import { AlumnoControlPesoComponent } from './components/alumno/alumno-control-peso/alumno-control-peso.component';
 import {EntrenadorRutinasComponent} from "./components/entrenador/entrenador-rutinas/entrenador-rutinas.component";
 import {EntrenadorRutinasFormComponent} from "./components/entrenador/entrenador-rutinas-form/entrenador-rutinas-form.component";
