@@ -2,9 +2,10 @@ import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 
 @Component({
-  selector: 'app-estadisticas',
-  templateUrl: './estadisticas.component.html',
-  styleUrls: ['./estadisticas.component.css']
+    selector: 'app-estadisticas',
+    templateUrl: './estadisticas.component.html',
+    styleUrls: ['./estadisticas.component.css'],
+    standalone: false
 })
 export class EstadisticasComponent implements OnInit {
 

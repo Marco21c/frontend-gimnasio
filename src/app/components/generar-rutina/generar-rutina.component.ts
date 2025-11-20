@@ -9,9 +9,10 @@ import { EjercicioService } from 'src/app/services/entrenador/ejercicio/ejercici
 import { EntrenadorService } from 'src/app/services/entrenador/entrenador/entrenador.service';
 
 @Component({
-  selector: 'app-generar-rutina',
-  templateUrl: './generar-rutina.component.html',
-  styleUrls: ['./generar-rutina.component.css']
+    selector: 'app-generar-rutina',
+    templateUrl: './generar-rutina.component.html',
+    styleUrls: ['./generar-rutina.component.css'],
+    standalone: false
 })
 export class GenerarRutinaComponent {
 

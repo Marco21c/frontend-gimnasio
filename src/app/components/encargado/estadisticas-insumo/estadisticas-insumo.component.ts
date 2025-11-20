@@ -8,9 +8,10 @@ import { PagoService } from 'src/app/services/pago/pago.service';
 declare var google: any;
 
 @Component({
-  selector: 'app-estadisticas-insumo',
-  templateUrl: './estadisticas-insumo.component.html',
-  styleUrls: ['./estadisticas-insumo.component.css']
+    selector: 'app-estadisticas-insumo',
+    templateUrl: './estadisticas-insumo.component.html',
+    styleUrls: ['./estadisticas-insumo.component.css'],
+    standalone: false
 })
 export class EstadisticasInsumoComponent implements OnInit {
 

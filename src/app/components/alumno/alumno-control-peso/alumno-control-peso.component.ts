@@ -5,9 +5,10 @@ import { Alumno } from 'src/app/models/alumno/alumno';
 import { AlumnoService } from 'src/app/services/alumno/alumno.service';
 
 @Component({
-  selector: 'app-alumno-control-peso',
-  templateUrl: './alumno-control-peso.component.html',
-  styleUrls: ['./alumno-control-peso.component.css']
+    selector: 'app-alumno-control-peso',
+    templateUrl: './alumno-control-peso.component.html',
+    styleUrls: ['./alumno-control-peso.component.css'],
+    standalone: false
 })
 export class AlumnoControlPesoComponent implements OnInit {
 

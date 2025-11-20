@@ -5,9 +5,10 @@ import {ToastrService} from "ngx-toastr";
 import {Ejercicio} from "../../../models/entrenador/ejercicio/ejercicio";
 
 @Component({
-  selector: 'app-alumno-rutinas',
-  templateUrl: './alumno-rutinas.component.html',
-  styleUrls: ['./alumno-rutinas.component.css']
+    selector: 'app-alumno-rutinas',
+    templateUrl: './alumno-rutinas.component.html',
+    styleUrls: ['./alumno-rutinas.component.css'],
+    standalone: false
 })
 export class AlumnoRutinasComponent implements OnInit {
   rutinas !: Array<Rutina>;

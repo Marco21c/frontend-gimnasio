@@ -5,9 +5,10 @@ import { Insumo } from 'src/app/models/insumo/insumo';
 import { InsumosService } from 'src/app/services/insumo/insumos.service';
 
 @Component({
-  selector: 'app-insumos-form',
-  templateUrl: './insumos-form.component.html',
-  styleUrls: ['./insumos-form.component.css']
+    selector: 'app-insumos-form',
+    templateUrl: './insumos-form.component.html',
+    styleUrls: ['./insumos-form.component.css'],
+    standalone: false
 })
 export class InsumosFormComponent implements OnInit {
 

@@ -4,9 +4,10 @@ import { Pago } from 'src/app/models/pago/pago';
 import { PagoService } from 'src/app/services/pago/pago.service';
 
 @Component({
-  selector: 'app-alumno-pago-cuotas',
-  templateUrl: './alumno-pago-cuotas.component.html',
-  styleUrls: ['./alumno-pago-cuotas.component.css']
+    selector: 'app-alumno-pago-cuotas',
+    templateUrl: './alumno-pago-cuotas.component.html',
+    styleUrls: ['./alumno-pago-cuotas.component.css'],
+    standalone: false
 })
 export class AlumnoPagoCuotasComponent implements OnInit {
 pago!:Pago;

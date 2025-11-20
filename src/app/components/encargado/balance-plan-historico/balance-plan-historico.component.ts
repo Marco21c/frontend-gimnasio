@@ -8,9 +8,10 @@ import { PlanService } from 'src/app/services/plan/plan.service';
 declare var google: any;
 
 @Component({
-  selector: 'app-balance-plan-historico',
-  templateUrl: './balance-plan-historico.component.html',
-  styleUrls: ['./balance-plan-historico.component.css']
+    selector: 'app-balance-plan-historico',
+    templateUrl: './balance-plan-historico.component.html',
+    styleUrls: ['./balance-plan-historico.component.css'],
+    standalone: false
 })
 export class BalancePlanHistoricoComponent implements OnInit {
 

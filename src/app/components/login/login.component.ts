@@ -5,9 +5,10 @@ import { LoginService } from 'src/app/services/login/login.service';
 import {ToastrService} from "ngx-toastr";
 
 @Component({
-  selector: 'app-login',
-  templateUrl: './login.component.html',
-  styleUrls: ['./login.component.css']
+    selector: 'app-login',
+    templateUrl: './login.component.html',
+    styleUrls: ['./login.component.css'],
+    standalone: false
 })
 
 export class LoginComponent implements OnInit {

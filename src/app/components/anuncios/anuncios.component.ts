@@ -3,9 +3,10 @@ import { ToastrService } from 'ngx-toastr';
 import { AnunciosService } from 'src/app/services/anuncio/anuncios.service';
 
 @Component({
-  selector: 'app-anuncios',
-  templateUrl: './anuncios.component.html',
-  styleUrls: ['./anuncios.component.css']
+    selector: 'app-anuncios',
+    templateUrl: './anuncios.component.html',
+    styleUrls: ['./anuncios.component.css'],
+    standalone: false
 })
 export class AnunciosComponent implements OnInit {
 

@@ -17,11 +17,12 @@ function verificarCaracterEspecial(c: AbstractControl) {
 }
 
 @Directive({
-  // Este selector será usado en el la vista html como un atributo más de un elemento
-  selector: '[caracter-especial]',
-  providers: [{
-    provide: NG_VALIDATORS, multi: true, useValue: verificarCaracterEspecial
-  }]
+    // Este selector será usado en el la vista html como un atributo más de un elemento
+    selector: '[caracter-especial]',
+    providers: [{
+            provide: NG_VALIDATORS, multi: true, useValue: verificarCaracterEspecial
+        }],
+    standalone: false
 })
 export class ValidacionCaracteresDirective {
 

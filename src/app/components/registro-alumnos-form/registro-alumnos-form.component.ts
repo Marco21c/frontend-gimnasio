@@ -10,9 +10,10 @@ import { PlanService } from 'src/app/services/plan/plan.service';
 import { UserService } from 'src/app/services/user/user.service';
 
 @Component({
-  selector: 'app-registro-alumnos-form',
-  templateUrl: './registro-alumnos-form.component.html',
-  styleUrls: ['./registro-alumnos-form.component.css']
+    selector: 'app-registro-alumnos-form',
+    templateUrl: './registro-alumnos-form.component.html',
+    styleUrls: ['./registro-alumnos-form.component.css'],
+    standalone: false
 })
 export class RegistroAlumnosFormComponent implements OnInit {
 

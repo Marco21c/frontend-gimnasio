@@ -4,9 +4,10 @@ import { AlumnoService } from 'src/app/services/alumno/alumno.service';
 declare var google: any;
 
 @Component({
-  selector: 'app-estadisticas-ingreso',
-  templateUrl: './estadisticas-ingreso.component.html',
-  styleUrls: ['./estadisticas-ingreso.component.css']
+    selector: 'app-estadisticas-ingreso',
+    templateUrl: './estadisticas-ingreso.component.html',
+    styleUrls: ['./estadisticas-ingreso.component.css'],
+    standalone: false
 })
 export class EstadisticasIngresoComponent implements OnInit {
 

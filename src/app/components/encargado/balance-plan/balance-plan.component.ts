@@ -5,9 +5,10 @@ import { Plan } from 'src/app/models/plan/plan';
 import { PlanService } from 'src/app/services/plan/plan.service';
 
 @Component({
-  selector: 'app-balance-plan',
-  templateUrl: './balance-plan.component.html',
-  styleUrls: ['./balance-plan.component.css']
+    selector: 'app-balance-plan',
+    templateUrl: './balance-plan.component.html',
+    styleUrls: ['./balance-plan.component.css'],
+    standalone: false
 })
 export class BalancePlanComponent implements OnInit {
 

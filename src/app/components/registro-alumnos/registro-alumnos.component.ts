@@ -5,9 +5,10 @@ import { Alumno } from 'src/app/models/alumno/alumno';
 import { AlumnoService } from 'src/app/services/alumno/alumno.service';
 
 @Component({
-  selector: 'app-registro-alumnos',
-  templateUrl: './registro-alumnos.component.html',
-  styleUrls: ['./registro-alumnos.component.css']
+    selector: 'app-registro-alumnos',
+    templateUrl: './registro-alumnos.component.html',
+    styleUrls: ['./registro-alumnos.component.css'],
+    standalone: false
 })
 export class RegistroAlumnosComponent implements OnInit {
 

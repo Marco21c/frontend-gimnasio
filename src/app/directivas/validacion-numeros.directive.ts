@@ -15,10 +15,11 @@ function verificarSoloNumeros(c: AbstractControl) {
   return null;
 }
 @Directive({
-  selector: '[solo-numeros]',
-  providers: [{
-    provide: NG_VALIDATORS, multi: true, useValue: verificarSoloNumeros
-  }]
+    selector: '[solo-numeros]',
+    providers: [{
+            provide: NG_VALIDATORS, multi: true, useValue: verificarSoloNumeros
+        }],
+    standalone: false
 })
 export class ValidacionNumerosDirective {
 

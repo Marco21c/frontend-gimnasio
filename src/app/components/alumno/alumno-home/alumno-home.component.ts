@@ -5,7 +5,8 @@ import {Router} from "@angular/router";
 import {ToastrService} from "ngx-toastr";
 
 @Component({
-  selector: 'app-alumno-home', templateUrl: './alumno-home.component.html', styleUrls: ['./alumno-home.component.css']
+    selector: 'app-alumno-home', templateUrl: './alumno-home.component.html', styleUrls: ['./alumno-home.component.css'],
+    standalone: false
 })
 export class AlumnoHomeComponent implements OnInit {
   id!: any;

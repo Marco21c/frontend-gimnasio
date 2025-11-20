@@ -4,9 +4,10 @@ import { Pago } from 'src/app/models/pago/pago';
 import { PagoService } from 'src/app/services/pago/pago.service';
 
 @Component({
-  selector: 'app-insumos-ventas',
-  templateUrl: './insumos-ventas.component.html',
-  styleUrls: ['./insumos-ventas.component.css']
+    selector: 'app-insumos-ventas',
+    templateUrl: './insumos-ventas.component.html',
+    styleUrls: ['./insumos-ventas.component.css'],
+    standalone: false
 })
 export class InsumosVentasComponent implements OnInit {
 

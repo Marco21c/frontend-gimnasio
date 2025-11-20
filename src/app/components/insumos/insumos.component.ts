@@ -10,9 +10,10 @@ import { PagoService } from 'src/app/services/pago/pago.service';
 import {ToastrService} from "ngx-toastr";
 
 @Component({
-  selector: 'app-insumos',
-  templateUrl: './insumos.component.html',
-  styleUrls: ['./insumos.component.css']
+    selector: 'app-insumos',
+    templateUrl: './insumos.component.html',
+    styleUrls: ['./insumos.component.css'],
+    standalone: false
 })
 export class InsumosComponent implements OnInit {
 

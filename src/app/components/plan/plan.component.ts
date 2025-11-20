@@ -4,9 +4,10 @@ import { Plan } from 'src/app/models/plan/plan';
 import { PlanService } from 'src/app/services/plan/plan.service';
 
 @Component({
-  selector: 'app-plan',
-  templateUrl: './plan.component.html',
-  styleUrls: ['./plan.component.css']
+    selector: 'app-plan',
+    templateUrl: './plan.component.html',
+    styleUrls: ['./plan.component.css'],
+    standalone: false
 })
 export class PlanComponent implements OnInit {
 

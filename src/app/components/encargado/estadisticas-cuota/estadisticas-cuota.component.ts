@@ -5,9 +5,10 @@ import { PagoService } from 'src/app/services/pago/pago.service';
 declare var google: any;
 
 @Component({
-  selector: 'app-estadisticas-cuota',
-  templateUrl: './estadisticas-cuota.component.html',
-  styleUrls: ['./estadisticas-cuota.component.css']
+    selector: 'app-estadisticas-cuota',
+    templateUrl: './estadisticas-cuota.component.html',
+    styleUrls: ['./estadisticas-cuota.component.css'],
+    standalone: false
 })
 export class EstadisticasCuotaComponent implements OnInit {
 

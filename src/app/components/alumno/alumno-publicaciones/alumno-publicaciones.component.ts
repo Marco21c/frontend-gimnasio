@@ -4,9 +4,10 @@ import { Publicacion } from 'src/app/models/publicacion/publicacion';
 import { AlumnoService } from 'src/app/services/alumno/alumno.service';
 
 @Component({
-  selector: 'app-alumno-publicaciones',
-  templateUrl: './alumno-publicaciones.component.html',
-  styleUrls: ['./alumno-publicaciones.component.css']
+    selector: 'app-alumno-publicaciones',
+    templateUrl: './alumno-publicaciones.component.html',
+    styleUrls: ['./alumno-publicaciones.component.css'],
+    standalone: false
 })
 export class AlumnoPublicacionesComponent implements OnInit {
   publicacion!:Publicacion;

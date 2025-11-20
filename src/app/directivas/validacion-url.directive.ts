@@ -19,10 +19,11 @@ function urlFormatValidator(): ValidatorFn {
 }
 
 @Directive({
-  selector: '[url-format]',
-  providers: [{
-    provide: NG_VALIDATORS, multi: true, useValue: urlFormatValidator
-  }]
+    selector: '[url-format]',
+    providers: [{
+            provide: NG_VALIDATORS, multi: true, useValue: urlFormatValidator
+        }],
+    standalone: false
 })
 export class ValidacionUrlDirective {
 

@@ -6,9 +6,10 @@ import {EntrenadorService} from "../../../services/entrenador/entrenador/entrena
 import {ToastrService} from "ngx-toastr";
 
 @Component({
-  selector: 'app-entrenador-rutinas-form',
-  templateUrl: './entrenador-rutinas-form.component.html',
-  styleUrls: ['./entrenador-rutinas-form.component.css']
+    selector: 'app-entrenador-rutinas-form',
+    templateUrl: './entrenador-rutinas-form.component.html',
+    styleUrls: ['./entrenador-rutinas-form.component.css'],
+    standalone: false
 })
 export class EntrenadorRutinasFormComponent implements OnInit {
   alumnoId!: string;

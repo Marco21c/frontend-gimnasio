@@ -9,9 +9,10 @@ import { PagoService } from 'src/app/services/pago/pago.service';
 import { PlanService } from 'src/app/services/plan/plan.service';
 
 @Component({
-  selector: 'app-pago',
-  templateUrl: './pago.component.html',
-  styleUrls: ['./pago.component.css']
+    selector: 'app-pago',
+    templateUrl: './pago.component.html',
+    styleUrls: ['./pago.component.css'],
+    standalone: false
 })
 export class PagoComponent implements OnInit {
 

@@ -6,9 +6,10 @@ import {UntypedFormBuilder, UntypedFormControl, UntypedFormGroup, Validators} fr
 import {ToastrService} from "ngx-toastr";
 
 @Component({
-  selector: 'app-alumno-form-modificar',
-  templateUrl: './alumno-form-modificar.component.html',
-  styleUrls: ['./alumno-form-modificar.component.css'],
+    selector: 'app-alumno-form-modificar',
+    templateUrl: './alumno-form-modificar.component.html',
+    styleUrls: ['./alumno-form-modificar.component.css'],
+    standalone: false
 })
 export class AlumnoFormModificarComponent implements OnInit {
   alumno!: Alumno;

@@ -14,14 +14,15 @@ function validarFechaNacimiento(): ValidatorFn {
   };
 }
 @Directive({
-  selector: '[fecha-nacimiento]',
-  providers: [
-    {
-      provide: NG_VALIDATORS,
-      useExisting: ValidacionFechaNacimientoDirective,
-      multi: true
-    }
-  ]
+    selector: '[fecha-nacimiento]',
+    providers: [
+        {
+            provide: NG_VALIDATORS,
+            useExisting: ValidacionFechaNacimientoDirective,
+            multi: true
+        }
+    ],
+    standalone: false
 })
 export class ValidacionFechaNacimientoDirective {
   validate(control: AbstractControl): ValidationErrors | null {

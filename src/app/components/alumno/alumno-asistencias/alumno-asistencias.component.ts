@@ -5,8 +5,9 @@ import {Rutina} from "../../../models/rutina/rutina";
 import {ToastrService} from "ngx-toastr";
 
 @Component({
-  selector: 'app-alumno-asistencias',
-  templateUrl: './alumno-asistencias.component.html', styleUrls: ['./alumno-asistencias.component.css']
+    selector: 'app-alumno-asistencias',
+    templateUrl: './alumno-asistencias.component.html', styleUrls: ['./alumno-asistencias.component.css'],
+    standalone: false
 })
 export class AlumnoAsistenciasComponent implements OnInit {
   id!: any;

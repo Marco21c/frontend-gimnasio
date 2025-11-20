@@ -15,10 +15,11 @@ export function validarSoloLetras(): ValidatorFn {
   };
 }
 @Directive({
-  selector: '[solo-letras]',
-  providers: [{
-    provide: NG_VALIDATORS, multi: true, useValue: validarSoloLetras
-  }]
+    selector: '[solo-letras]',
+    providers: [{
+            provide: NG_VALIDATORS, multi: true, useValue: validarSoloLetras
+        }],
+    standalone: false
 })
 export class ValidacionLetrasDirective {
 
